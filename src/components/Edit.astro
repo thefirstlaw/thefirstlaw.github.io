@@ -1,0 +1,32 @@
+---
+interface Props {
+	from: string;
+	to: string;
+}
+
+const { from, to } = Astro.props;
+---
+
+<del><span class="visually-hidden">[deleted: </span>{from}<span class="visually-hidden">]</span></del>{' '}
+<ins><span class="visually-hidden">[inserted: </span>{to}<span class="visually-hidden">]</span></ins>
+
+<style>
+	del {
+		text-decoration-color: var(--edit);
+	}
+
+	ins {
+		color: var(--edit);
+		font-style: italic;
+		text-decoration: none;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+</style>

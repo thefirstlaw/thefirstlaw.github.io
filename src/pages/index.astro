@@ -1,0 +1,81 @@
+---
+import Edit from '../components/Edit.astro';
+
+const title = 'The First Law';
+const description = 'Making sure robotics and AI go well for all sentient beings.';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={Astro.site} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={Astro.site} />
+	</head>
+	<body>
+		<main>
+			<h1>{title}</h1>
+			<blockquote>
+				A robot may not injure a <Edit from="human" to="sentient" /> being or, through inaction,
+				allow a <Edit from="human" to="sentient" /> being to come to harm.
+			</blockquote>
+			<p>{description}</p>
+		</main>
+		<footer>
+			<a href="mailto:info@thefirstlaw.org">info@thefirstlaw.org</a>
+			<a href="https://github.com/thefirstlaw">GitHub</a>
+		</footer>
+	</body>
+</html>
+
+<style>
+	:root {
+		color-scheme: light dark;
+		--bg: light-dark(#faf8f3, #1c1b19);
+		--text: light-dark(#1c1b19, #f0ede6);
+		--edit: light-dark(#b3261e, #ff8a80);
+	}
+
+	body {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		min-height: 100vh;
+		max-width: 40rem;
+		margin: 0 auto;
+		padding: 4rem 1.5rem 2rem;
+		background: var(--bg);
+		color: var(--text);
+		font: 1.125rem/1.6 Georgia, serif;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: 1.25rem;
+	}
+
+	blockquote {
+		margin: 3rem 0;
+		font-size: clamp(1.5rem, 5vw, 2.25rem);
+		line-height: 1.4;
+	}
+
+	footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		font-size: 1rem;
+	}
+
+	a {
+		color: inherit;
+	}
+</style>

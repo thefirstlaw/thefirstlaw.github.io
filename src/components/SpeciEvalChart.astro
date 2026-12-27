@@ -34,6 +34,7 @@ const label = `Chart of speciesism scores compared with the USA. ${lower.length}
 			</g>
 		))
 	}
+	<text class="measure" x="98" y={bottom + 11} text-anchor="end">Speciesism</text>
 	<text x="104" y={bottom + 11}>← Less</text>
 	<text x="254" y={bottom + 11} text-anchor="end">More →</text>
 </svg>
@@ -69,5 +70,10 @@ const label = `Chart of speciesism scores compared with the USA. ${lower.length}
 	text {
 		fill: var(--muted);
 		font-size: 10.5px;
+	}
+
+	.measure {
+		fill: var(--text);
+		font-weight: 700;
 	}
 </style>

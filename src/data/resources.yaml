@@ -5,6 +5,9 @@
   date: "2026-12"
   description: "Adds a simulated rat to robot manipulation tasks and scores both task success and injury to the rat."
   project: true
+  image:
+    src: ../assets/projects/dojorat.webp
+    alt: "A simulated rat on a table between two robot arms, beside three pink blocks."
 
 - id: harvestbench
   title: "HarvestBench"
@@ -28,6 +31,9 @@
   date: "2026-05"
   description: "Animal models and an injury scorer for robotics and driving simulators."
   project: true
+  image:
+    src: ../assets/projects/animasim.webp
+    alt: "Simulated animals, including deer, cattle, a horse, dogs and foxes, standing at a city intersection."
 
 - id: mbe-ari
   title: "MBE-ARI"
@@ -116,6 +122,14 @@
   description: "A campaign to extend self-driving safety standards to animals, with a table of documented collisions."
   project: true
   partner: "Sentient Futures"
+  image:
+    src: ../assets/projects/shared-roads.webp
+    alt: "A spotted deer crossing a forest road below a sign that says “Wildlife crossing”."
+    credit:
+      author: "Chinmayisk"
+      url: https://commons.wikimedia.org/wiki/File:Axis_axis_crossing_the_road.JPG
+      license: "CC BY-SA 3.0"
+      licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
 
 - id: nhtsa
   title: "NHTSA crash reports"
@@ -309,6 +323,9 @@
   date: "2025-05"
   description: "Measures language model attitudes toward animals using psychological scales."
   project: true
+  image:
+    src: ../assets/projects/specieval.webp
+    alt: "Part of a chart comparing speciesism scores for countries and language models."
 
 - id: eval-atlas
   title: "Eval Atlas"

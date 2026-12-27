@@ -8,7 +8,7 @@ const ids = categories.map((category) => category.id) as [string, ...string[]];
 export const collections = {
 	resources: defineCollection({
 		loader: file('src/data/resources.yaml'),
-		schema: z.object({
+		schema: ({ image }) => z.object({
 			title: z.string(),
 			url: z.url({ protocol: /^https?$/ }),
 			category: z.enum(ids),
@@ -22,6 +22,16 @@ export const collections = {
 			project: z.boolean().default(false),
 			/** Who a project is shared with, if anyone. */
 			partner: z.string().optional(),
+			/** A 16:9 picture shown beside a project. */
+			image: z
+				.object({
+					src: image(),
+					alt: z.string(),
+					credit: z
+						.object({ author: z.string(), url: z.url(), license: z.string(), licenseUrl: z.url() })
+						.optional(),
+				})
+				.optional(),
 		}),
 	}),
 };

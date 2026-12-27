@@ -13,7 +13,6 @@
   date: "2026-09"
   source: "CaML"
   description: "AI agents directing simulated tractors choose between hitting an animal and paying fuel to swerve."
-  featured: true
 
 - id: lbj-bench
   title: "LBJ-Bench"
@@ -21,7 +20,6 @@
   category: benchmarks
   date: "2026-11"
   description: "Household robot safety scenes in which pets are among the possible victims."
-  featured: true
 
 - id: animasim
   title: "AnimaSim"
@@ -46,7 +44,6 @@
   date: "2025-07"
   source: "Tran et al."
   description: "Reviews 45 articles on animals and autonomous vehicles and robots, with expert interviews."
-  featured: true
 
 - id: harm-framework
   title: "Harm to Nonhuman Animals from AI"
@@ -55,7 +52,6 @@
   date: "2023-04"
   source: "Coghlan and Parker"
   description: "Sets out a framework for the ways AI can harm animals."
-  featured: true
 
 - id: hedgehogs
   title: "Robotic mowers and hedgehogs"
@@ -64,7 +60,6 @@
   date: "2023-12"
   source: "Rasmussen et al."
   description: "Tests 19 mower models on hedgehog cadavers and proposes a standard safety test."
-  featured: true
 
 - id: case-for-animals
   title: "AI ethics: the case for including animals"
@@ -129,7 +124,6 @@
   date: "2021"
   source: "US government"
   description: "Crash data for automated driving and driver assistance, collected since 2021, including crashes with animals."
-  featured: true
 
 - id: kitkat
   title: "KitKat"
@@ -138,7 +132,6 @@
   date: "2025-10"
   source: "AI Incident Database"
   description: "The record of a San Francisco cat reportedly run over and killed by a Waymo vehicle."
-  featured: true
 
 - id: wildlife-av
   title: "Emerging opportunities for wildlife with sustainable autonomous transportation"
@@ -170,7 +163,6 @@
   date: "2022"
   source: "Germany, in German"
   description: "Requires autonomous vehicles to detect animals and predict their behavior."
-  featured: true
 
 - id: ai-act
   title: "EU AI Act"
@@ -179,7 +171,6 @@
   date: "2024-06"
   source: "EU"
   description: "The main EU law on AI. Its 2024 text does not mention animals."
-  featured: true
 
 - id: gpai-code
   title: "General-Purpose AI Code of Practice"
@@ -226,21 +217,18 @@
   url: https://aigah.org/
   category: organizations
   description: "Researches where EU and UK AI rules leave animals out."
-  featured: true
 
 - id: sentient-futures
   title: "Sentient Futures"
   url: https://www.sentientfutures.ai/
   category: organizations
   description: "Runs courses, events and a community on AI and animals."
-  featured: true
 
 - id: caml
   title: "Compassion Aligned Machine Learning"
   url: https://www.compassionml.com/
   category: organizations
   description: "Builds benchmarks of how AI treats animals."
-  featured: true
 
 - id: nyu
   title: "Welfare Alignment Research Project"
@@ -277,7 +265,6 @@
   date: "2026-08"
   source: "NC State"
   description: "A robot in development to collect eggs from the floor."
-  featured: true
 
 - id: model-spec
   title: "OpenAI Model Spec"
@@ -286,7 +273,6 @@
   date: "2026-10"
   source: "OpenAI"
   description: "Counts effects on animals among the side effects its models should weigh."
-  featured: true
 
 - id: husqvarna
   title: "Questions and answers about robotic mower safety"
@@ -294,7 +280,6 @@
   category: industry
   source: "Husqvarna"
   description: "The manufacturer’s account of features it says protect hedgehogs, including night parking and camera-based avoidance."
-  featured: true
 
 - id: animalharmbench
   title: "AnimalHarmBench"
@@ -302,7 +287,6 @@
   category: language-models
   date: "2025-03"
   description: "Tests whether model answers raise or lower the risk of harm to animals."
-  featured: true
 
 - id: tac
   title: "TAC"
@@ -310,7 +294,6 @@
   category: language-models
   date: "2026-06"
   description: "Tests whether travel-booking agents avoid activities that exploit animals."
-  featured: true
 
 - id: manta
   title: "MANTA"
@@ -334,7 +317,6 @@
   date: "2026-12"
   source: "Convergent Robotics"
   description: "A map of 141 published safety evaluations for robots and embodied AI. At least two include pets among the possible victims."
-  featured: true
 
 - id: safel
   title: "SAFEL"
@@ -390,7 +372,6 @@
   date: "2026-03"
   source: "AI Incident Database"
   description: "The record of a duck reportedly killed by an Avride vehicle with a safety operator aboard."
-  featured: true
 
 - id: animal-incidents
   title: "Reported AI harms to animals"
@@ -406,7 +387,6 @@
   date: "2026-07"
   source: "Sentient Futures"
   description: "Asks for animals to be named in driving scenarios. A related proposal would name them as safety-relevant objects."
-  featured: true
 
 - id: eu-ads
   title: "EU automated driving type-approval rules"
@@ -468,4 +448,3 @@
   category: language-models
   date: "2026"
   description: "Ranks language models on published safety evaluations, including a component for nonhuman welfare."
-  featured: true

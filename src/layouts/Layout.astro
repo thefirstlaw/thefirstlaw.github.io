@@ -4,14 +4,11 @@ import Seal from '../components/Seal.astro';
 import '../styles/global.css';
 
 interface Props {
-	title?: string;
 	description: string;
 }
 
 const site = 'The First Law';
-const { title, description } = Astro.props;
-const pageTitle = title ? `${title} | ${site}` : site;
-const Title = Astro.url.pathname === '/' ? 'h1' : 'div';
+const { description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -22,25 +19,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<Font cssVariable="--font-text" preload />
 		<Font cssVariable="--font-handwriting" preload />
-		<title>{pageTitle}</title>
+		<title>{site}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content={pageTitle} />
+		<meta property="og:title" content={site} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 	</head>
 	<body>
 		<header>
-			<Title class="title"><a href="/"><Seal />{site}</a></Title>
+			<h1 class="title"><a href="/"><Seal />{site}</a></h1>
 			<button type="button" popovertarget="menu" aria-label="Menu">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
 			</button>
 			<nav id="menu" popover>
-				<a href="/#about">About</a>
-				<a href="/#projects">Projects</a>
-				<a href="/resources/">Resources</a>
+				<a href="#about">About</a>
+				<a href="#projects">Projects</a>
+				<a href="#resources">Resources</a>
 				<a href="#contact">Contact</a>
 			</nav>
 			<script is:inline>

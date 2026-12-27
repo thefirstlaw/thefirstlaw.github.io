@@ -18,8 +18,7 @@ export const collections = {
 				.optional(),
 			source: z.string().optional(),
 			description: z.string(),
-			featured: z.boolean().default(false),
-			/** Lists the entry under Projects on the home page. */
+			/** Lists the entry under Projects instead of Resources. */
 			project: z.boolean().default(false),
 			/** Who a project is shared with, if anyone. */
 			partner: z.string().optional(),

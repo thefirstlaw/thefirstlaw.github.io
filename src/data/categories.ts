@@ -1,4 +1,5 @@
-const list = [
+/** Resource categories in display order. */
+export const categories = [
 	{
 		id: 'benchmarks',
 		title: 'Benchmarks and simulation',
@@ -12,7 +13,7 @@ const list = [
 	{
 		id: 'vehicles',
 		title: 'Autonomous vehicles',
-		description: 'Data, incidents and campaigns on self-driving vehicles and animals.',
+		description: 'Data, incidents and research on self-driving vehicles and animals.',
 	},
 	{
 		id: 'law',
@@ -35,9 +36,3 @@ const list = [
 		description: 'Evaluations of how language models reason about animals. Most do not involve robots.',
 	},
 ];
-
-/** Categories in display order, lettered as subsections of § 3: (a), (b), and so on. */
-export const categories = list.map((category, i) => ({
-	...category,
-	letter: String.fromCharCode(97 + i),
-}));

@@ -1,7 +1,7 @@
 ---
 import CategoryList from '../components/CategoryList.astro';
 import Insertion from '../components/Insertion.astro';
-import ResourceList from '../components/ResourceList.astro';
+import ProjectList from '../components/ProjectList.astro';
 import { getResources } from '../data/resources';
 import Layout from '../layouts/Layout.astro';
 
@@ -78,12 +78,12 @@ const projects = (await getResources()).filter(({ data }) => data.project);
 
 	<section id="projects">
 		<h2><span class="mark">§&nbsp;2.</span> Projects</h2>
-		<ResourceList items={projects} enumerate="letters" labelOurs={false} />
+		<ProjectList items={projects} />
 	</section>
 
 	<section id="resources">
 		<h2><span class="mark">§&nbsp;3.</span> Resources</h2>
-		<CategoryList heading="h3" featured />
+		<CategoryList />
 	</section>
 </Layout>
 

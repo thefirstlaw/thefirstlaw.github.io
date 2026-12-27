@@ -4,25 +4,20 @@ import { formatDate } from '../data/resources';
 
 interface Props {
 	items: CollectionEntry<'resources'>[];
-	/** Enumerates the items as (a), (b) or as (1), (2). */
-	enumerate: 'letters' | 'numbers';
-	/** Labels our own projects, for lists that mix them with other work. */
-	labelOurs?: boolean;
 }
 
-const { items, enumerate, labelOurs = true } = Astro.props;
+const { items } = Astro.props;
 ---
 
-<ol class={enumerate} role="list">
+<ol role="list">
 	{
 		items.map(({ data }) => (
 			<li>
-				{(data.date || data.source || data.project) && (
+				{(data.date || data.source || data.partner) && (
 					<div class="meta">
 						{data.date && <time datetime={data.date}>{formatDate(data.date)}</time>}
 						{data.source && <span>{data.source}</span>}
-						{data.partner && <span class="project">Project with {data.partner}</span>}
-						{data.project && !data.partner && labelOurs && <span class="project">Our project</span>}
+						{data.partner && <span>Project with {data.partner}</span>}
 					</div>
 				)}
 				<a href={data.url}>{data.title}</a>
@@ -49,13 +44,9 @@ const { items, enumerate, labelOurs = true } = Astro.props;
 	}
 
 	li::before {
-		content: '(' counter(item) ')';
+		content: '(' counter(item, lower-alpha) ')';
 		position: absolute;
 		left: 0;
-	}
-
-	.letters li::before {
-		content: '(' counter(item, lower-alpha) ')';
 	}
 
 	p {
@@ -68,9 +59,5 @@ const { items, enumerate, labelOurs = true } = Astro.props;
 		gap: 0 1rem;
 		color: var(--muted);
 		font-size: 0.9rem;
-	}
-
-	.project {
-		color: var(--edit);
 	}
 </style>

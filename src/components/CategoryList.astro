@@ -9,13 +9,13 @@ const groups = categories.map((category) => ({
 }));
 ---
 
-<ol class="categories" role="list">
+<ol role="list">
 	{
 		groups.map(({ id, title, description, items }) => (
 			<li id={id}>
 				<h3>{title}</h3>
 				<p>{description}</p>
-				<ol class="items" role="list">
+				<ul role="list">
 					{items.map(({ data }) => {
 						const meta = [data.source, data.date && formatDate(data.date)]
 							.filter(Boolean)
@@ -27,24 +27,22 @@ const groups = categories.map((category) => ({
 							</li>
 						);
 					})}
-				</ol>
+				</ul>
 			</li>
 		))
 	}
 </ol>
 
 <style>
-	ol {
+	ol,
+	ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		counter-reset: item;
 	}
 
 	li {
 		position: relative;
-		padding-left: 2.5rem;
-		counter-increment: item;
 	}
 
 	li::before {
@@ -52,24 +50,32 @@ const groups = categories.map((category) => ({
 		left: 0;
 	}
 
-	.categories > li {
+	ol {
+		counter-reset: item;
+	}
+
+	ol > li {
+		padding-left: 2.5rem;
+		counter-increment: item;
 		margin-bottom: 1.75rem;
 	}
 
-	.categories > li::before {
+	ol > li::before {
 		content: '(' counter(item, lower-alpha) ')';
 	}
 
-	.items {
+	ul {
 		margin-top: 0.5rem;
 	}
 
-	.items > li {
+	ul > li {
+		padding-left: 1.25rem;
 		margin-bottom: 0.25rem;
 	}
 
-	.items > li::before {
-		content: '(' counter(item) ')';
+	ul > li::before {
+		content: '•';
+		color: var(--muted);
 	}
 
 	h3 {
@@ -85,7 +91,7 @@ const groups = categories.map((category) => ({
 		break-after: avoid;
 	}
 
-	.items a {
+	a {
 		margin-right: 0.5rem;
 	}
 

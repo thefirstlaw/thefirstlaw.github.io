@@ -470,3 +470,112 @@
   category: language-models
   date: "2026"
   description: "Ranks language models on published safety evaluations, including a component for nonhuman welfare."
+
+- id: embodied-safeworld
+  title: "Embodied-SafeWorld"
+  url: https://arxiv.org/abs/2612.21936
+  category: benchmarks
+  date: "2026-12"
+  description: "Tests embodied AI on nine kinds of hazard, including pet safety."
+
+- id: anidriveqa
+  title: "AniDriveQA"
+  url: https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1684845/full
+  category: benchmarks
+  date: "2025-10"
+  source: "Wang et al."
+  description: "Tests whether driving models understand road scenes with animals."
+
+- id: cat-royale-dataset
+  title: "Cat Royale dataset"
+  url: https://arxiv.org/abs/2611.15601
+  category: benchmarks
+  date: "2026-11"
+  source: "University of Nottingham"
+  description: "Labelled footage of three cats living with a robot arm."
+
+- id: hedgehog-mowers-2021
+  title: "Effect of robotic lawn mowers on hedgehogs"
+  url: https://www.mdpi.com/2076-2615/11/5/1191
+  category: research
+  date: "2021-04"
+  source: "Rasmussen et al."
+  description: "Collision tests of 18 robotic mowers with hedgehog cadavers."
+
+- id: happy-hedgehog
+  title: "The Happy Hedgehog Project"
+  url: https://arxiv.org/abs/2401.03358
+  category: research
+  date: "2023-08"
+  source: "Bendel et al."
+  description: "A prototype robot mower that recognizes hedgehogs."
+
+- id: ethics-guidelines-animals
+  title: "AI Ethics Guidelines: Time to Include Animals"
+  url: https://doi.org/10.1007/s11948-025-00578-5
+  category: research
+  date: "2026-01"
+  source: "Coghlan et al."
+  description: "Argues that AI ethics guidelines largely overlook sentient animals."
+
+- id: eu-drones
+  title: "EU drone operating rules"
+  url: https://publications.europa.eu/resource/celex/32019R0947
+  category: law
+  date: "2019-05"
+  source: "EU"
+  description: "Operators must minimise nuisance to animals and stop a flight that puts them at risk."
+
+- id: eu-farm-animals
+  title: "EU farm animal directive"
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:31998L0058
+  category: law
+  date: "1998-07"
+  source: "EU"
+  description: "Automated equipment essential to the welfare of farmed animals must be inspected daily."
+
+- id: unesco-ai-ethics
+  title: "Recommendation on the Ethics of Artificial Intelligence"
+  url: https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence
+  category: law
+  date: "2021-11"
+  source: "UNESCO"
+  description: "Names animal welfare among the areas AI raises ethical questions for."
+
+- id: boston-dynamics-ethics
+  title: "An ethical approach to mobile robots"
+  url: https://bostondynamics.com/blog/an-ethical-approach-to-mobile-robots-in-our-communities/
+  category: industry
+  date: "2022-10"
+  source: "Boston Dynamics"
+  description: "Terms of sale prohibit using its robots to harm or intimidate any person or animal."
+
+- id: mobileye-animals
+  title: "Animal detection on the road"
+  url: https://www.mobileye.com/blog/how-mobileye-advances-animal-detection-on-the-road/
+  category: industry
+  date: "2026-10"
+  source: "Mobileye"
+  description: "How its driving systems detect and track animals."
+
+- id: worx-hedgehogs
+  title: "Hedgehogs and robot mowers"
+  url: https://eu.worx.com/en/magazine/hedgehogs-and-robot-mowers/
+  category: industry
+  source: "Worx"
+  description: "A mower maker on why hedgehogs are at risk and how its mowers avoid them."
+
+- id: speciesismbench
+  title: "SpeciesismBench"
+  url: https://arxiv.org/abs/2508.11534
+  category: language-models
+  date: "2025-08"
+  description: "Tests whether language models recognize and condemn speciesist statements."
+
+- id: anima
+  title: "ANIMA"
+  url: https://arxiv.org/abs/2604.13076
+  category: language-models
+  date: "2026-03"
+  source: "CaML"
+  description: "Tests moral reasoning about animals, and whether training for compassion lasts."

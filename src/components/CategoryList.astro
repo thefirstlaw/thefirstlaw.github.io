@@ -27,14 +27,17 @@ const groups = categories.map((category) => {
 				<p>{description}</p>
 				{featured && (
 					<ol class="featured" role="list">
-						{items.map(({ data }) => (
-							<li>
-								<a href={data.url}>{data.title}</a>{' '}
-								<span class="meta">
-									{[data.source, data.date && formatDate(data.date)].filter(Boolean).join(', ')}
-								</span>
-							</li>
-						))}
+						{items.map(({ data }) => {
+							const meta = [data.source, data.date && formatDate(data.date)]
+								.filter(Boolean)
+								.join(', ');
+							return (
+								<li>
+									<a href={data.url}>{data.title}</a>{' '}
+									{meta && <span class="meta">{meta}</span>}
+								</li>
+							);
+						})}
 					</ol>
 				)}
 				<a class="all" href={`/resources/${id}/`}>
@@ -67,6 +70,7 @@ const groups = categories.map((category) => {
 
 	.categories > li {
 		margin-bottom: 1.75rem;
+		break-inside: avoid;
 	}
 
 	.categories > li::before {

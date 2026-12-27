@@ -5,16 +5,15 @@ import { formatDate } from '../data/resources';
 interface Props {
 	items: CollectionEntry<'resources'>[];
 	/** Enumerates the items as (a), (b) or as (1), (2). */
-	enumerate?: 'letters' | 'numbers';
+	enumerate: 'letters' | 'numbers';
 	/** Labels our own projects, for lists that mix them with other work. */
 	labelOurs?: boolean;
 }
 
 const { items, enumerate, labelOurs = true } = Astro.props;
-const List = enumerate ? 'ol' : 'ul';
 ---
 
-<List class={enumerate} role="list">
+<ol class={enumerate} role="list">
 	{
 		items.map(({ data }) => (
 			<li>
@@ -31,29 +30,25 @@ const List = enumerate ? 'ol' : 'ul';
 			</li>
 		))
 	}
-</List>
+</ol>
 
 <style>
-	ul,
 	ol {
 		display: grid;
 		gap: 1.5rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-
-	ol {
 		counter-reset: item;
 	}
 
-	ol li {
+	li {
 		position: relative;
 		padding-left: 2.5rem;
 		counter-increment: item;
 	}
 
-	ol li::before {
+	li::before {
 		content: '(' counter(item) ')';
 		position: absolute;
 		left: 0;

@@ -27,7 +27,6 @@ const { items } = Astro.props;
 					{id === 'specieval' && (
 						<figure>
 							<SpeciEvalChart />
-							<figcaption>Speciesism compared with the USA.</figcaption>
 						</figure>
 					)}
 					{data.image && (
@@ -35,15 +34,10 @@ const { items } = Astro.props;
 							<Image
 								src={data.image.src}
 								alt={data.image.alt}
+								title={data.image.credit && `Photo: ${data.image.credit.author}, ${data.image.credit.license}, cropped`}
 								widths={[288, 576, 1120]}
 								sizes="(min-width: 40rem) 16rem, 100vw"
 							/>
-							{data.image.credit && (
-								<figcaption>
-									Photo: <a href={data.image.credit.url}>{data.image.credit.author}</a>,{' '}
-									<a href={data.image.credit.licenseUrl}>{data.image.credit.license}</a>, cropped
-								</figcaption>
-							)}
 						</figure>
 					)}
 				</li>
@@ -98,12 +92,6 @@ const { items } = Astro.props;
 		display: block;
 		width: 100%;
 		height: auto;
-	}
-
-	figcaption {
-		margin-top: 0.25rem;
-		color: var(--muted);
-		font-size: 0.75rem;
 	}
 
 	@media (min-width: 40rem) {

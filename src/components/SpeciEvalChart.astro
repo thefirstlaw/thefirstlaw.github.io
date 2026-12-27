@@ -6,9 +6,9 @@ const baseline = countries.find(({ name }) => name === 'USA')!.score;
 const zero = 206;
 const x = (score: number) => zero + (score - baseline) * 45;
 const rows = [
-	...countries.map((row, i) => ({ ...row, y: 8 + i * 12 })),
-	...models.map((row, i) => ({ ...row, group: 'model', y: 13 + (countries.length + i) * 12 })),
-];
+	...countries,
+	...models.map((row) => ({ ...row, group: 'model' })),
+].map((row, i) => ({ ...row, y: 8 + i * 12.5 }));
 /** Marker shapes from SpeciEval's own chart. */
 const markers: Record<string, string> = {
 	west: 'M-3-3H3V3H-3Z',

@@ -162,7 +162,6 @@
   date: "2023-06"
   source: "EU"
   description: "Covers how autonomous mobile machinery must protect people and domestic animals. It does not name wild animals. Most of it applies from January 2027."
-  featured: true
 
 - id: afgbv
   title: "Autonomous vehicle ordinance, section 3"
@@ -289,6 +288,15 @@
   description: "Counts effects on animals among the side effects its models should weigh."
   featured: true
 
+- id: husqvarna
+  title: "Questions and answers about robotic mower safety"
+  url: https://www.husqvarna.com/uk/learn-and-discover/press-room/qa-about-robotic-mower-safety/
+  category: industry
+  date: "2026-09"
+  source: "Husqvarna"
+  description: "The manufacturer’s account of features it says protect hedgehogs, including night parking and camera-based avoidance."
+  featured: true
+
 - id: animalharmbench
   title: "AnimalHarmBench"
   url: https://arxiv.org/abs/2503.04804
@@ -303,6 +311,7 @@
   category: language-models
   date: "2026-06"
   description: "Tests whether travel-booking agents avoid activities that exploit animals."
+  featured: true
 
 - id: manta
   title: "MANTA"
@@ -350,7 +359,6 @@
   date: "2023-10"
   source: "Väätäjä et al."
   description: "A survey of owners about how 212 dogs reacted to delivery robots."
-  featured: true
 
 - id: animal-machine
   title: "Animal-machine interaction overview"
@@ -383,6 +391,7 @@
   date: "2026-03"
   source: "AI Incident Database"
   description: "The record of a duck reportedly killed by an Avride vehicle with a safety operator aboard."
+  featured: true
 
 - id: animal-incidents
   title: "Reported AI harms to animals"
@@ -415,7 +424,6 @@
   date: "2026-04"
   source: "Wallonia, Belgium, in French"
   description: "Bans robot mowers from 18:00 to 09:00 across the region, with some exceptions."
-  featured: true
 
 - id: bundestag-mowers
   title: "Motion to protect hedgehogs from robot mowers"

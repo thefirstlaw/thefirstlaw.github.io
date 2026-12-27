@@ -1,0 +1,114 @@
+---
+import { categories } from '../data/categories';
+import { formatDate, getResources } from '../data/resources';
+
+interface Props {
+	/** Heading level for the category titles. */
+	heading: 'h2' | 'h3';
+	/** Lists each category's featured resources under its description. */
+	featured?: boolean;
+}
+
+const { heading: Heading, featured = false } = Astro.props;
+const resources = await getResources();
+const groups = categories.map((category) => {
+	const items = resources.filter(({ data }) => data.category === category.id);
+	return { ...category, count: items.length, items: items.filter(({ data }) => data.featured) };
+});
+---
+
+<ol class="categories" role="list">
+	{
+		groups.map(({ id, title, description, count, items }) => (
+			<li id={id}>
+				<Heading class="title">
+					<a href={`/resources/${id}/`}>{title}</a>
+				</Heading>
+				<p>{description}</p>
+				{featured && (
+					<ol class="featured" role="list">
+						{items.map(({ data }) => (
+							<li>
+								<a href={data.url}>{data.title}</a>{' '}
+								<span class="meta">
+									{[data.source, data.date && formatDate(data.date)].filter(Boolean).join(', ')}
+								</span>
+							</li>
+						))}
+					</ol>
+				)}
+				<a class="all" href={`/resources/${id}/`}>
+					All {count}
+					<span class="visually-hidden"> in {title}</span> →
+				</a>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: item;
+	}
+
+	li {
+		position: relative;
+		padding-left: 2.5rem;
+		counter-increment: item;
+	}
+
+	li::before {
+		position: absolute;
+		left: 0;
+	}
+
+	.categories > li {
+		margin-bottom: 1.75rem;
+	}
+
+	.categories > li::before {
+		content: '(' counter(item, lower-alpha) ')';
+	}
+
+	.featured {
+		margin-top: 0.5rem;
+	}
+
+	.featured > li {
+		margin-bottom: 0.25rem;
+	}
+
+	.featured > li::before {
+		content: '(' counter(item) ')';
+	}
+
+	.title {
+		margin: 0;
+		font-size: inherit;
+		font-weight: normal;
+	}
+
+	p {
+		margin: 0.25rem 0 0;
+	}
+
+	.featured a {
+		margin-right: 0.5rem;
+	}
+
+	/* Moves to its own line whole when it does not fit beside the title. */
+	.meta {
+		display: inline-block;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	.all {
+		display: inline-block;
+		margin-top: 0.25rem;
+		font-size: 0.9rem;
+	}
+</style>

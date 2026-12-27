@@ -1,17 +1,12 @@
 ---
+import CategoryList from '../components/CategoryList.astro';
 import Insertion from '../components/Insertion.astro';
 import ResourceList from '../components/ResourceList.astro';
-import { categories } from '../data/categories';
 import { getResources } from '../data/resources';
 import Layout from '../layouts/Layout.astro';
 
 const description = 'Making sure robotics and AI go well for animals.';
-const resources = await getResources();
-const projects = resources.filter(({ data }) => data.project);
-const groups = categories.map((category) => {
-	const items = resources.filter(({ data }) => data.category === category.id);
-	return { ...category, count: items.length, featured: items.filter(({ data }) => data.featured) };
-});
+const projects = (await getResources()).filter(({ data }) => data.project);
 ---
 
 <Layout description={description}>
@@ -88,25 +83,7 @@ const groups = categories.map((category) => {
 
 	<section id="resources">
 		<h2><span class="mark">§&nbsp;3.</span> Resources</h2>
-		{
-			groups.map(({ id, letter, title, description, count, featured }) => (
-				<section class="category" id={id}>
-					<div>
-						<h3>
-							<span class="mark">({letter})</span> <a href={`/resources/${id}/`}>{title}</a>
-						</h3>
-						<p>{description}</p>
-					</div>
-					<div>
-						<ResourceList items={featured} />
-						<a class="all" href={`/resources/${id}/`}>
-							All {count}
-							<span class="visually-hidden"> in {title}</span> →
-						</a>
-					</div>
-				</section>
-			))
-		}
+		<CategoryList heading="h3" featured />
 	</section>
 </Layout>
 
@@ -170,40 +147,5 @@ const groups = categories.map((category) => {
 		content: '(' counter(provision, lower-alpha) ')';
 		position: absolute;
 		left: 0;
-	}
-
-	.category {
-		display: grid;
-		gap: 1.25rem 2rem;
-		margin-top: 2.5rem;
-		padding-top: 0.5rem;
-		border-top: 2px solid var(--text);
-	}
-
-	h3 {
-		margin: 0 0 0.25rem;
-		font-size: 1.25rem;
-	}
-
-	h3 a {
-		text-decoration: none;
-	}
-
-	.category p {
-		margin: 0;
-		color: var(--muted);
-		font-size: 1rem;
-	}
-
-	.all {
-		display: inline-block;
-		margin-top: 1.5rem;
-		font-size: 1rem;
-	}
-
-	@media (min-width: 45rem) {
-		.category {
-			grid-template-columns: 13rem 1fr;
-		}
 	}
 </style>

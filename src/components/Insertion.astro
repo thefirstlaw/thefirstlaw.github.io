@@ -6,11 +6,14 @@ interface Props {
 }
 
 const { text, order } = Astro.props;
+
+/** The "^" of Caveat SemiBold, the handwriting font, at 1000 units per em. */
+const caret =
+	'M13 271Q8 267 4 259Q-1 251 0 234Q2 218 13 189Q30 155 38 139Q45 123 56 110Q65 94 82 74Q100 55 122 38Q143 21 164 10Q185 -1 200 1Q209 2 222 20Q236 39 252 68Q267 97 282 129Q297 161 310 189Q322 217 329 234Q334 246 328 260Q323 274 312 284Q300 293 288 291Q276 289 270 267Q265 252 262 242Q258 232 250 212Q241 193 222 152Q206 125 198 110Q191 94 186 88Q180 82 170 85Q157 89 142 102Q128 115 112 142Q95 168 74 214Q63 247 46 263Q28 279 13 271Z';
 ---
 
 <ins class={order}
-	><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 19C5 13 8 7 10 2C12 8 15 13 18 18" pathLength="1"
-		></path></svg
+	><svg viewBox="0 0 332 292" aria-hidden="true"><path d={caret}></path></svg
 	><span class="visually-hidden">{' '}[inserted: </span><span class="text">{text}</span><span
 		class="visually-hidden">]</span
 	></ins
@@ -26,20 +29,11 @@ const { text, order } = Astro.props;
 
 	svg {
 		position: absolute;
-		top: -0.23em;
-		left: -0.035em;
-		width: 0.45em;
-		height: 0.45em;
-		overflow: visible;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1.8;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	path {
-		stroke-dasharray: 1;
+		top: -0.15em;
+		left: 0.024em;
+		width: 0.332em;
+		height: 0.292em;
+		fill: currentColor;
 	}
 
 	.text {
@@ -51,21 +45,14 @@ const { text, order } = Astro.props;
 		transform: translateX(-50%) rotate(-3deg);
 	}
 
-	/* Keeps the carets visible when the text is small. */
-	@media (max-width: 40rem) {
-		svg {
-			stroke-width: 3;
-		}
-	}
-
 	/* The two insertions share one note, written between the lines. */
 	.second .text {
 		opacity: 0;
 	}
 
 	.second svg {
-		top: -0.92em;
-		left: -0.1em;
+		top: -0.81em;
+		left: -0.041em;
 		transform: scaleY(-1);
 	}
 
@@ -74,30 +61,19 @@ const { text, order } = Astro.props;
 	 * Without it, the finished edit is shown.
 	 */
 	@media screen and (prefers-reduced-motion: no-preference) {
-		:global([style*='--drawn']) :is(path, .text) {
-			animation: draw 0.1s linear both paused;
+		:global([style*='--drawn']) :is(svg, .text) {
+			animation: write 0.1s linear both paused;
 			animation-delay: calc(var(--start, 0s) - var(--drawn) * 1s);
 		}
 
 		:global([style*='--drawn']) .text {
 			--start: 0.1s;
-			animation-name: write;
 			animation-duration: 0.75s;
 		}
 
-		:global([style*='--drawn']) .second path {
+		:global([style*='--drawn']) .second svg {
 			--start: 0.85s;
 			animation-duration: 0.15s;
-		}
-	}
-
-	@keyframes draw {
-		from {
-			stroke-dashoffset: 1;
-			opacity: 0;
-		}
-		1% {
-			opacity: 1;
 		}
 	}
 

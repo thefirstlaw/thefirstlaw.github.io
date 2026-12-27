@@ -1,56 +1,41 @@
 ---
 import { countries, models } from '../data/specieval.json';
 
-type Score = [name: string, score: number];
-
-const min = 55;
-const scale = 5.2;
-const left = 6;
-const step = 4.9;
-const x = (score: number) => left + (score - min) * scale;
-
-/** Stacks one dot per entry in one-point columns, building up from the baseline. */
-function stack(scores: Score[], baseline: number) {
-	const heights = new Map<number, number>();
-	return scores.map(([name, score]) => {
-		const column = Math.min(Math.floor(score), 99);
-		const height = heights.get(column) ?? 0;
-		heights.set(column, height + 1);
-		return { name, score, cx: x(column + 0.5), cy: baseline - step * (height + 0.5) };
-	});
-}
-
+/** Mean speciesism, from 1 to 7, drawn as a line from the USA's score. */
+const baseline = countries.find(({ name }) => name === 'USA')!.score;
+const zero = 206;
+const x = (score: number) => zero + (score - baseline) * 45;
 const rows = [
-	{ id: 'models', dots: stack(models as Score[], 97) },
-	{ id: 'countries', dots: stack(countries as Score[], 128) },
+	...countries.map((row, i) => ({ ...row, group: 'country', y: 7 + i * 12 })),
+	...models.map((row, i) => ({ ...row, group: 'model', y: 12 + (countries.length + i) * 12 })),
 ];
-const highest = Math.max(...(countries as Score[]).map(([, score]) => score));
-const above = (models as Score[]).filter(([, score]) => score > highest).length;
-const label = `Chart of SpeciEval scores. ${above} of ${models.length} language models score higher than people in any of the ${countries.length} countries surveyed.`;
+const bottom = rows.at(-1)!.y + 7;
+const lower = models.filter(({ score }) => score < Math.min(...countries.map((c) => c.score)));
+const label = `Chart of speciesism scores compared with the USA. ${lower.length} of the ${models.length} language models shown score lower than all ${countries.length} countries shown.`;
 ---
 
-<svg viewBox="0 0 256 144" role="img" aria-label={label}>
+<svg viewBox={`0 0 256 ${bottom + 14}`} role="img" aria-label={label}>
+	<path class="axis" d={`M${zero} 0V${bottom}`}></path>
 	{
-		rows.map(({ id, dots }) => (
-			<g class={id}>
-				{dots.map(({ name, score, cx, cy }) => (
-					<circle cx={cx.toFixed(1)} cy={cy.toFixed(1)} r="2.1">
-						<title>{`${name}: ${score.toFixed(1)}`}</title>
-					</circle>
-				))}
+		rows.map(({ name, score, group, y }) => (
+			<g class={group}>
+				<title>{`${name}: ${score.toFixed(2)} out of 7`}</title>
+				<text x="98" y={y + 3.5} text-anchor="end">
+					{name}
+				</text>
+				<path d={`M${zero} ${y}H${x(score).toFixed(1)}`} />
+				<rect
+					x={-3}
+					y={-3}
+					width="6"
+					height="6"
+					transform={`translate(${x(score).toFixed(1)} ${y})${group === 'model' ? ' rotate(45)' : ''}`}
+				/>
 			</g>
 		))
 	}
-	<path d="M6 97.5H249M6 128.5H249"></path>
-	<text x="6" y="80">Language models</text>
-	<text x="249" y="122" text-anchor="end">People, by country</text>
-	{
-		[60, 70, 80, 90, 100].map((tick) => (
-			<text x={x(tick)} y="141" text-anchor="middle">
-				{tick}
-			</text>
-		))
-	}
+	<text x="104" y={bottom + 11}>← Less</text>
+	<text x="254" y={bottom + 11} text-anchor="end">More →</text>
 </svg>
 
 <style>
@@ -60,20 +45,29 @@ const label = `Chart of SpeciEval scores. ${above} of ${models.length} language 
 		height: auto;
 	}
 
-	.models {
-		fill: var(--edit);
-	}
-
-	.countries {
-		fill: var(--text);
-	}
-
 	path {
+		stroke: currentColor;
+		stroke-width: 1.5;
+	}
+
+	.axis {
 		stroke: var(--rule);
+	}
+
+	rect {
+		fill: currentColor;
+	}
+
+	.country {
+		color: var(--text);
+	}
+
+	.model {
+		color: var(--edit);
 	}
 
 	text {
 		fill: var(--muted);
-		font-size: 11px;
+		font-size: 10.5px;
 	}
 </style>

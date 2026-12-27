@@ -5,7 +5,7 @@ import { categories } from '../data/categories';
 import { getResources } from '../data/resources';
 import Layout from '../layouts/Layout.astro';
 
-const description = 'Making sure robotics and AI go well for all sentient beings.';
+const description = 'Making sure robotics and AI go well for animals.';
 const resources = await getResources();
 const groups = categories.map((category) => {
 	const items = resources.filter(({ data }) => data.category === category.id);

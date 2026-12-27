@@ -59,7 +59,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		</main>
 		<footer id="contact">
 			<h2><span class="mark">§&nbsp;4.</span> Contact</h2>
-			<a href="mailto:info@thefirstlaw.org">info@thefirstlaw.org</a>
+			<ul role="list">
+				<li><a href="mailto:info@thefirstlaw.org">info@thefirstlaw.org</a></li>
+			</ul>
 		</footer>
 	</body>
 </html>
@@ -171,5 +173,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		flex-basis: 100%;
 		margin: 0;
 		font-size: 1.5rem;
+	}
+
+	footer ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	footer li {
+		position: relative;
+		padding-left: 1.25rem;
+	}
+
+	footer li::before {
+		content: '•';
+		position: absolute;
+		left: 0;
+		color: var(--muted);
 	}
 </style>

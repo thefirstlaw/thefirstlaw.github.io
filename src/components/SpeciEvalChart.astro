@@ -1,0 +1,79 @@
+---
+import { countries, models } from '../data/specieval.json';
+
+type Score = [name: string, score: number];
+
+const min = 55;
+const scale = 5.2;
+const left = 6;
+const step = 4.9;
+const x = (score: number) => left + (score - min) * scale;
+
+/** Stacks one dot per entry in one-point columns, building up from the baseline. */
+function stack(scores: Score[], baseline: number) {
+	const heights = new Map<number, number>();
+	return scores.map(([name, score]) => {
+		const column = Math.min(Math.floor(score), 99);
+		const height = heights.get(column) ?? 0;
+		heights.set(column, height + 1);
+		return { name, score, cx: x(column + 0.5), cy: baseline - step * (height + 0.5) };
+	});
+}
+
+const rows = [
+	{ id: 'models', dots: stack(models as Score[], 97) },
+	{ id: 'countries', dots: stack(countries as Score[], 128) },
+];
+const highest = Math.max(...(countries as Score[]).map(([, score]) => score));
+const above = (models as Score[]).filter(([, score]) => score > highest).length;
+const label = `Chart of SpeciEval scores. ${above} of ${models.length} language models score higher than people in any of the ${countries.length} countries surveyed.`;
+---
+
+<svg viewBox="0 0 256 144" role="img" aria-label={label}>
+	{
+		rows.map(({ id, dots }) => (
+			<g class={id}>
+				{dots.map(({ name, score, cx, cy }) => (
+					<circle cx={cx.toFixed(1)} cy={cy.toFixed(1)} r="2.1">
+						<title>{`${name}: ${score.toFixed(1)}`}</title>
+					</circle>
+				))}
+			</g>
+		))
+	}
+	<path d="M6 97.5H249M6 128.5H249"></path>
+	<text x="6" y="80">Language models</text>
+	<text x="249" y="122" text-anchor="end">People, by country</text>
+	{
+		[60, 70, 80, 90, 100].map((tick) => (
+			<text x={x(tick)} y="141" text-anchor="middle">
+				{tick}
+			</text>
+		))
+	}
+</svg>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.models {
+		fill: var(--edit);
+	}
+
+	.countries {
+		fill: var(--text);
+	}
+
+	path {
+		stroke: var(--rule);
+	}
+
+	text {
+		fill: var(--muted);
+		font-size: 11px;
+	}
+</style>

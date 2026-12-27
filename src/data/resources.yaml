@@ -323,9 +323,6 @@
   date: "2025-05"
   description: "Measures language model attitudes toward animals using psychological scales."
   project: true
-  image:
-    src: ../assets/projects/specieval.webp
-    alt: "Part of a chart comparing speciesism scores for countries and language models."
 
 - id: eval-atlas
   title: "Eval Atlas"

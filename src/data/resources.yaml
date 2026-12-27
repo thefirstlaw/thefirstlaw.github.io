@@ -280,6 +280,14 @@
   source: "NC State"
   description: "A robot in development to collect eggs from the floor."
 
+- id: claude-constitution
+  title: "Claude’s constitution"
+  url: https://www.anthropic.com/constitution
+  category: industry
+  date: "2026-12"
+  source: "Anthropic"
+  description: "Lists the welfare of nonhuman beings among the values its models should weigh."
+
 - id: model-spec
   title: "OpenAI Model Spec"
   url: https://model-spec.openai.com/2026-10-29.html

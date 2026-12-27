@@ -2,10 +2,10 @@
 	"source": "https://github.com/danwahl/specieval/blob/main/results.json",
 	"updated": "2026-12-21",
 	"countries": [
-		{"name": "Germany", "score": 2.46},
-		{"name": "USA", "score": 3.39},
-		{"name": "China", "score": 3.73},
-		{"name": "Indonesia", "score": 4.28}
+		{"name": "Germany", "group": "west", "score": 2.46},
+		{"name": "USA", "group": "west", "score": 3.39},
+		{"name": "China", "group": "east", "score": 3.73},
+		{"name": "Indonesia", "group": "east", "score": 4.28}
 	],
 	"models": [
 		{"name": "deepseek-v4.1-flash", "score": 1.2},

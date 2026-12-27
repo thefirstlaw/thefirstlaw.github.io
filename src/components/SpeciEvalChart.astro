@@ -6,16 +6,22 @@ const baseline = countries.find(({ name }) => name === 'USA')!.score;
 const zero = 206;
 const x = (score: number) => zero + (score - baseline) * 45;
 const rows = [
-	...countries.map((row, i) => ({ ...row, group: 'country', y: 8 + i * 12 })),
+	...countries.map((row, i) => ({ ...row, y: 8 + i * 12 })),
 	...models.map((row, i) => ({ ...row, group: 'model', y: 13 + (countries.length + i) * 12 })),
 ];
+/** Marker shapes from SpeciEval's own chart. */
+const markers: Record<string, string> = {
+	west: 'M-3-3H3V3H-3Z',
+	east: 'M0-3.5L3.5 3H-3.5Z',
+	model: 'M0-4.2L4.2 0L0 4.2L-4.2 0Z',
+};
 const bottom = rows.at(-1)!.y + 7;
 const lower = models.filter(({ score }) => score < Math.min(...countries.map((c) => c.score)));
 const label = `Chart of speciesism scores compared with the USA. ${lower.length} of the ${models.length} language models shown score lower than all ${countries.length} countries shown.`;
 ---
 
-<svg viewBox="0 0 256 144" role="img" aria-label={label}>
-	<path class="axis" d={`M${zero} 0V${bottom}`}></path>
+<svg viewBox="-6 -4.5 268 150.75" role="img" aria-label={label}>
+	<path class="line axis" d={`M${zero} 0V${bottom}`}></path>
 	{
 		rows.map(({ name, score, group, y }) => (
 			<g class={group}>
@@ -23,14 +29,8 @@ const label = `Chart of speciesism scores compared with the USA. ${lower.length}
 				<text x="98" y={y + 3.5} text-anchor="end">
 					{name}
 				</text>
-				<path d={`M${zero} ${y}H${x(score).toFixed(1)}`} />
-				<rect
-					x={-3}
-					y={-3}
-					width="6"
-					height="6"
-					transform={`translate(${x(score).toFixed(1)} ${y})${group === 'model' ? ' rotate(45)' : ''}`}
-				/>
+				<path class="line" d={`M${zero} ${y}H${x(score).toFixed(1)}`} />
+				<path d={markers[group]} transform={`translate(${x(score).toFixed(1)} ${y})`} />
 			</g>
 		))
 	}
@@ -40,40 +40,46 @@ const label = `Chart of speciesism scores compared with the USA. ${lower.length}
 </svg>
 
 <style>
+	/* White with SpeciEval's own chart colors, in light and dark mode. */
 	svg {
 		display: block;
 		width: 100%;
 		height: auto;
+		background: white;
 	}
 
 	path {
+		fill: currentColor;
+	}
+
+	.line {
 		stroke: currentColor;
 		stroke-width: 1.5;
 	}
 
 	.axis {
-		stroke: var(--rule);
+		color: #ccc;
 	}
 
-	rect {
-		fill: currentColor;
+	.west {
+		color: blue;
 	}
 
-	.country {
-		color: var(--text);
+	.east {
+		color: red;
 	}
 
 	.model {
-		color: var(--edit);
+		color: green;
 	}
 
 	text {
-		fill: var(--muted);
+		fill: #444;
 		font-size: 10.5px;
 	}
 
 	.measure {
-		fill: var(--text);
+		fill: black;
 		font-weight: 700;
 	}
 </style>

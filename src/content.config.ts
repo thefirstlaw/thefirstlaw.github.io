@@ -19,7 +19,10 @@ export const collections = {
 			source: z.string().optional(),
 			description: z.string(),
 			featured: z.boolean().default(false),
-			ours: z.boolean().default(false),
+			/** Lists the entry under Projects on the home page. */
+			project: z.boolean().default(false),
+			/** Who a project is shared with, if anyone. */
+			partner: z.string().optional(),
 		}),
 	}),
 };

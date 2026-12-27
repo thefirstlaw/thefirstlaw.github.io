@@ -4,23 +4,26 @@ import { formatDate } from '../data/resources';
 
 interface Props {
 	items: CollectionEntry<'resources'>[];
-	/** Numbers the items as paragraphs: (1), (2), and so on. */
-	numbered?: boolean;
+	/** Enumerates the items as (a), (b) or as (1), (2). */
+	enumerate?: 'letters' | 'numbers';
+	/** Labels our own projects, for lists that mix them with other work. */
+	labelOurs?: boolean;
 }
 
-const { items, numbered = false } = Astro.props;
-const List = numbered ? 'ol' : 'ul';
+const { items, enumerate, labelOurs = true } = Astro.props;
+const List = enumerate ? 'ol' : 'ul';
 ---
 
-<List class:list={{ numbered }} role="list">
+<List class={enumerate} role="list">
 	{
 		items.map(({ data }) => (
 			<li>
-				{(data.date || data.source || data.ours) && (
+				{(data.date || data.source || data.project) && (
 					<div class="meta">
 						{data.date && <time datetime={data.date}>{formatDate(data.date)}</time>}
 						{data.source && <span>{data.source}</span>}
-						{data.ours && <span class="ours">Our project</span>}
+						{data.partner && <span class="project">Project with {data.partner}</span>}
+						{data.project && !data.partner && labelOurs && <span class="project">Our project</span>}
 					</div>
 				)}
 				<a href={data.url}>{data.title}</a>
@@ -40,20 +43,24 @@ const List = numbered ? 'ol' : 'ul';
 		list-style: none;
 	}
 
-	.numbered {
+	ol {
 		counter-reset: item;
 	}
 
-	.numbered li {
+	ol li {
 		position: relative;
 		padding-left: 3rem;
 		counter-increment: item;
 	}
 
-	.numbered li::before {
+	ol li::before {
 		content: '(' counter(item) ')';
 		position: absolute;
 		left: 0;
+	}
+
+	.letters li::before {
+		content: '(' counter(item, lower-alpha) ')';
 	}
 
 	p {
@@ -68,7 +75,7 @@ const List = numbered ? 'ol' : 'ul';
 		font-size: 0.9rem;
 	}
 
-	.ours {
+	.project {
 		color: var(--edit);
 	}
 </style>

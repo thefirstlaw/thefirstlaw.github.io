@@ -13,11 +13,11 @@ const items = (await getResources()).filter(({ data }) => data.category === id);
 ---
 
 <Layout title={title} description={description}>
-	<p class="up"><a href="/resources/">§&nbsp;2. Resources</a></p>
-	<h1><span class="mark">§&nbsp;2({letter}).</span> {title}</h1>
+	<p class="up"><a href="/resources/">§&nbsp;3. Resources</a></p>
+	<h1><span class="mark">§&nbsp;3({letter}).</span> {title}</h1>
 	<p>{description}</p>
 	<div class="list">
-		<ResourceList items={items} numbered />
+		<ResourceList items={items} enumerate="numbers" />
 	</div>
 	<p>
 		To suggest an addition or a correction, email{' '}

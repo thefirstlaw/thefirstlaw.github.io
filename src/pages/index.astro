@@ -7,6 +7,7 @@ import Layout from '../layouts/Layout.astro';
 
 const description = 'Making sure robotics and AI go well for animals.';
 const resources = await getResources();
+const projects = resources.filter(({ data }) => data.project);
 const groups = categories.map((category) => {
 	const items = resources.filter(({ data }) => data.category === category.id);
 	return { ...category, count: items.length, featured: items.filter(({ data }) => data.featured) };
@@ -80,8 +81,13 @@ const groups = categories.map((category) => {
 		</section>
 	</div>
 
+	<section id="projects">
+		<h2><span class="mark">§&nbsp;2.</span> Projects</h2>
+		<ResourceList items={projects} enumerate="letters" labelOurs={false} />
+	</section>
+
 	<section id="resources">
-		<h2><span class="mark">§&nbsp;2.</span> Resources</h2>
+		<h2><span class="mark">§&nbsp;3.</span> Resources</h2>
 		{
 			groups.map(({ id, letter, title, description, count, featured }) => (
 				<section class="category" id={id}>

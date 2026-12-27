@@ -36,7 +36,7 @@ const list = [
 	},
 ];
 
-/** Categories in display order, lettered as subsections of § 2: (a), (b), and so on. */
+/** Categories in display order, lettered as subsections of § 3: (a), (b), and so on. */
 export const categories = list.map((category, i) => ({
 	...category,
 	letter: String.fromCharCode(97 + i),

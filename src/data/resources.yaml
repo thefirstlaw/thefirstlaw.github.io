@@ -4,8 +4,7 @@
   category: benchmarks
   date: "2026-12"
   description: "Adds a simulated rat to robot manipulation tasks and scores both task success and injury to the rat."
-  featured: true
-  ours: true
+  project: true
 
 - id: harvestbench
   title: "HarvestBench"
@@ -30,7 +29,7 @@
   category: benchmarks
   date: "2026-05"
   description: "Animal models and an injury scorer for robotics and driving simulators."
-  ours: true
+  project: true
 
 - id: mbe-ari
   title: "MBE-ARI"
@@ -120,7 +119,8 @@
   url: https://sharedroads.org/
   category: vehicles
   description: "A campaign to extend self-driving safety standards to animals, with a table of documented collisions."
-  featured: true
+  project: true
+  partner: "Sentient Futures"
 
 - id: nhtsa
   title: "NHTSA crash reports"
@@ -316,8 +316,8 @@
   url: https://github.com/danwahl/specieval
   category: language-models
   date: "2025-05"
-  description: "Measures model attitudes toward animals using psychological scales."
-  ours: true
+  description: "Measures language model attitudes toward animals using psychological scales."
+  project: true
 
 - id: eval-atlas
   title: "Eval Atlas"

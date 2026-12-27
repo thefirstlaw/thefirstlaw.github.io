@@ -11,19 +11,18 @@ const { items } = Astro.props;
 
 <ol role="list">
 	{
-		items.map(({ data }) => (
-			<li>
-				{(data.date || data.source || data.partner) && (
-					<div class="meta">
-						{data.date && <time datetime={data.date}>{formatDate(data.date)}</time>}
-						{data.source && <span>{data.source}</span>}
-						{data.partner && <span>Project with {data.partner}</span>}
-					</div>
-				)}
-				<a href={data.url}>{data.title}</a>
-				<p>{data.description}</p>
-			</li>
-		))
+		items.map(({ data }) => {
+			const meta = [data.partner && `Project with ${data.partner}`, data.date && formatDate(data.date)]
+				.filter(Boolean)
+				.join(', ');
+			return (
+				<li>
+					<a href={data.url}>{data.title}</a>{' '}
+					{meta && <span class="meta">{meta}</span>}
+					<p>{data.description}</p>
+				</li>
+			);
+		})
 	}
 </ol>
 
@@ -54,10 +53,13 @@ const { items } = Astro.props;
 		color: var(--muted);
 	}
 
+	a {
+		margin-right: 0.5rem;
+	}
+
+	/* Moves to its own line whole when it does not fit beside the title. */
 	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 1rem;
+		display: inline-block;
 		color: var(--muted);
 		font-size: 0.9rem;
 	}

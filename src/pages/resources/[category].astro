@@ -1,0 +1,42 @@
+---
+import ResourceList from '../../components/ResourceList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { categories } from '../../data/categories';
+import { getResources } from '../../data/resources';
+
+export function getStaticPaths() {
+	return categories.map((category) => ({ params: { category: category.id }, props: category }));
+}
+
+const { id, letter, title, description } = Astro.props;
+const items = (await getResources()).filter(({ data }) => data.category === id);
+---
+
+<Layout title={title} description={description}>
+	<p class="up"><a href="/resources/">§&nbsp;2. Resources</a></p>
+	<h1><span class="mark">§&nbsp;2({letter}).</span> {title}</h1>
+	<p>{description}</p>
+	<div class="list">
+		<ResourceList items={items} numbered />
+	</div>
+	<p>
+		To suggest an addition or a correction, email{' '}
+		<a href="mailto:info@thefirstlaw.org">info@thefirstlaw.org</a>.
+	</p>
+</Layout>
+
+<style>
+	.up {
+		margin: 4rem 0 0;
+	}
+
+	h1 {
+		margin-top: 0.5rem;
+	}
+
+	.list {
+		margin: 2.5rem 0;
+		padding-top: 1.5rem;
+		border-top: 2px solid var(--text);
+	}
+</style>

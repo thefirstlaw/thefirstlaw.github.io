@@ -1,81 +1,203 @@
 ---
-import Edit from '../components/Edit.astro';
+import Insertion from '../components/Insertion.astro';
+import ResourceList from '../components/ResourceList.astro';
+import { categories } from '../data/categories';
+import { getResources } from '../data/resources';
+import Layout from '../layouts/Layout.astro';
 
-const title = 'The First Law';
 const description = 'Making sure robotics and AI go well for all sentient beings.';
+const resources = await getResources();
+const groups = categories.map((category) => {
+	const items = resources.filter(({ data }) => data.category === category.id);
+	return { ...category, count: items.length, featured: items.filter(({ data }) => data.featured) };
+});
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<link rel="canonical" href={Astro.site} />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={Astro.site} />
-	</head>
-	<body>
-		<main>
-			<h1>{title}</h1>
+<Layout description={description}>
+	<div id="about">
+		<div class="pinned">
 			<blockquote>
-				A robot may not injure a <Edit from="human" to="sentient" /> being or, through inaction,
-				allow a <Edit from="human" to="sentient" /> being to come to harm.
+				A robot may not injure a human{' '}
+				being<Insertion text="or animal" order="first" /> or,{' '}
+				<br />
+				through inaction, allow a human{' '}
+				being<Insertion text="or animal" order="second" /> to{' '}
+				<br />
+				come to harm.
 			</blockquote>
-			<p>{description}</p>
-		</main>
-		<footer>
-			<a href="mailto:info@thefirstlaw.org">info@thefirstlaw.org</a>
-			<a href="https://github.com/thefirstlaw">GitHub</a>
-		</footer>
-	</body>
-</html>
+		</div>
+		<script is:inline>
+			// Draws the edit as the page scrolls down, and keeps it when the page scrolls back up.
+			{
+				const quote = document.querySelector('blockquote');
+				const start = 40;
+				// Finishes sooner on short screens, where the quote is not pinned.
+				const end = matchMedia('(max-height: 30rem)').matches ? 200 : 400;
+				let drawn = 0;
+				const update = () => {
+					drawn = Math.max(drawn, Math.min((scrollY - start) / (end - start), 1));
+					quote.style.setProperty('--drawn', drawn);
+					if (drawn === 1) removeEventListener('scroll', update);
+				};
+				addEventListener('scroll', update, { passive: true });
+				update();
+			}
+		</script>
+
+		<section class="provisions">
+			<h2><span class="mark">§&nbsp;1.</span> About</h2>
+			<ol role="list">
+				<li>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+					labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+					laboris nisi ut aliquip ex ea commodo consequat.
+				</li>
+				<li>
+					Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+					pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+					mollit anim id est laborum.
+				</li>
+				<li>
+					Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+					laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
+					architecto beatae vitae dicta sunt explicabo.
+				</li>
+				<li>
+					Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
+					consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+				</li>
+				<li>
+					Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci
+					velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam
+					quaerat voluptatem.
+				</li>
+				<li>
+					At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
+					voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati
+					cupiditate non provident.
+				</li>
+			</ol>
+		</section>
+	</div>
+
+	<section id="resources">
+		<h2><span class="mark">§&nbsp;2.</span> Resources</h2>
+		{
+			groups.map(({ id, letter, title, description, count, featured }) => (
+				<section class="category" id={id}>
+					<div>
+						<h3>
+							<span class="mark">({letter})</span> <a href={`/resources/${id}/`}>{title}</a>
+						</h3>
+						<p>{description}</p>
+					</div>
+					<div>
+						<ResourceList items={featured} />
+						<a class="all" href={`/resources/${id}/`}>
+							All {count}
+							<span class="visually-hidden"> in {title}</span> →
+						</a>
+					</div>
+				</section>
+			))
+		}
+	</section>
+</Layout>
 
 <style>
-	:root {
-		color-scheme: light dark;
-		--bg: light-dark(#faf8f3, #1c1b19);
-		--text: light-dark(#1c1b19, #f0ede6);
-		--edit: light-dark(#b3261e, #ff8a80);
-	}
-
-	body {
-		box-sizing: border-box;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		min-height: 100vh;
-		max-width: 40rem;
-		margin: 0 auto;
-		padding: 4rem 1.5rem 2rem;
+	/* Stays in view while the insertions are drawn and the text below scrolls under it. */
+	.pinned {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		padding: 1.5rem 0 1rem;
 		background: var(--bg);
-		color: var(--text);
-		font: 1.125rem/1.6 Georgia, serif;
 	}
 
-	h1 {
-		margin: 0;
-		font-size: 1.25rem;
+	/* On short screens the pinned quote would cover most of the text. */
+	@media print, (max-height: 30rem) {
+		.pinned {
+			position: static;
+		}
+	}
+
+	/* Fixed line breaks put one "being" above the other, sized so the longest line fits. */
+	#about {
+		container-type: inline-size;
 	}
 
 	blockquote {
-		margin: 3rem 0;
-		font-size: clamp(1.5rem, 5vw, 2.25rem);
-		line-height: 1.4;
+		margin: 0;
+		padding-left: 0.5em;
+		border-left: 0.1em solid var(--rule);
+		color: var(--muted);
+		font-size: calc(100cqi / 20.2);
+		line-height: 2.05;
+		white-space: nowrap;
 	}
 
-	footer {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
+	h2 {
+		margin: 3rem 0 1rem;
+		font-size: 1.5rem;
+	}
+
+	#about h2 {
+		margin-top: 1.5rem;
+	}
+
+	/* Provisions are lettered (a), (b), (c), with the letters hanging in the margin. */
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: provision;
+	}
+
+	li {
+		position: relative;
+		margin-bottom: 1rem;
+		padding-left: 2.5rem;
+		counter-increment: provision;
+	}
+
+	li::before {
+		content: '(' counter(provision, lower-alpha) ')';
+		position: absolute;
+		left: 0;
+	}
+
+	.category {
+		display: grid;
+		gap: 1.25rem 2rem;
+		margin-top: 2.5rem;
+		padding-top: 0.5rem;
+		border-top: 2px solid var(--text);
+	}
+
+	h3 {
+		margin: 0 0 0.25rem;
+		font-size: 1.25rem;
+	}
+
+	h3 a {
+		text-decoration: none;
+	}
+
+	.category p {
+		margin: 0;
+		color: var(--muted);
 		font-size: 1rem;
 	}
 
-	a {
-		color: inherit;
+	.all {
+		display: inline-block;
+		margin-top: 1.5rem;
+		font-size: 1rem;
+	}
+
+	@media (min-width: 45rem) {
+		.category {
+			grid-template-columns: 13rem 1fr;
+		}
 	}
 </style>

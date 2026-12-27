@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categories } from '../../data/categories';
+import { getResources } from '../../data/resources';
+
+const resources = await getResources();
+const count = (id: string) => resources.filter(({ data }) => data.category === id).length;
+---
+
+<Layout
+	title="Resources"
+	description="Research, data, rules and organizations on robotics, AI and animals."
+>
+	<h1><span class="mark">§&nbsp;2.</span> Resources</h1>
+	<p>Research, data, rules and organizations on robotics, AI and animals.</p>
+	<ul role="list">
+		{
+			categories.map(({ id, letter, title, description }) => (
+				<li>
+					<h2>
+						<span class="mark">({letter})</span> <a href={`/resources/${id}/`}>{title}</a> <span>{count(id)}</span>
+					</h2>
+					<p>{description}</p>
+				</li>
+			))
+		}
+	</ul>
+</Layout>
+
+<style>
+	h1 {
+		margin-top: 4rem;
+	}
+
+	ul {
+		margin: 2.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		padding: 1rem 0 1.5rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 1.25rem;
+	}
+
+	h2 span:last-child {
+		color: var(--muted);
+		font-weight: normal;
+	}
+
+	li p {
+		margin: 0.25rem 0 0;
+	}
+</style>

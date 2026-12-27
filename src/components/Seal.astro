@@ -1,0 +1,25 @@
+<svg viewBox="0 0 32 32" aria-hidden="true">
+	<polygon points="16.0,0.0 18.7,2.7 22.1,1.2 23.6,4.7 27.3,4.7 27.3,8.4 30.8,9.9 29.3,13.3 32.0,16.0 29.3,18.7 30.8,22.1 27.3,23.6 27.3,27.3 23.6,27.3 22.1,30.8 18.7,29.3 16.0,32.0 13.3,29.3 9.9,30.8 8.4,27.3 4.7,27.3 4.7,23.6 1.2,22.1 2.7,18.7 0.0,16.0 2.7,13.3 1.2,9.9 4.7,8.4 4.7,4.7 8.4,4.7 9.9,1.2 13.3,2.7"></polygon>
+	<path d="M12 12 16.5 8.5v15M12 23.5h9"></path>
+</svg>
+
+<style>
+	/* Sits on the text baseline, then shifts down to center on the capital letters. */
+	svg {
+		position: relative;
+		top: calc((1.3em - 1cap) / 2);
+		flex: none;
+		width: 1.3em;
+		height: 1.3em;
+	}
+
+	polygon {
+		fill: currentColor;
+	}
+
+	path {
+		fill: none;
+		stroke: var(--bg);
+		stroke-width: 2.8;
+	}
+</style>

@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../data/resources';
+
+interface Props {
+	items: CollectionEntry<'resources'>[];
+	/** Numbers the items as paragraphs: (1), (2), and so on. */
+	numbered?: boolean;
+}
+
+const { items, numbered = false } = Astro.props;
+const List = numbered ? 'ol' : 'ul';
+---
+
+<List class:list={{ numbered }} role="list">
+	{
+		items.map(({ data }) => (
+			<li>
+				{(data.date || data.source || data.ours) && (
+					<div class="meta">
+						{data.date && <time datetime={data.date}>{formatDate(data.date)}</time>}
+						{data.source && <span>{data.source}</span>}
+						{data.ours && <span class="ours">Our project</span>}
+					</div>
+				)}
+				<a href={data.url}>{data.title}</a>
+				<p>{data.description}</p>
+			</li>
+		))
+	}
+</List>
+
+<style>
+	ul,
+	ol {
+		display: grid;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.numbered {
+		counter-reset: item;
+	}
+
+	.numbered li {
+		position: relative;
+		padding-left: 3rem;
+		counter-increment: item;
+	}
+
+	.numbered li::before {
+		content: '(' counter(item) ')';
+		position: absolute;
+		left: 0;
+	}
+
+	p {
+		margin: 0.25rem 0 0;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	.ours {
+		color: var(--edit);
+	}
+</style>

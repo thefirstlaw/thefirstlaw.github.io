@@ -1,0 +1,578 @@
+- id: dojorat
+  title: "DojoRat"
+  url: https://github.com/danwahl/DojoRat
+  category: benchmarks
+  date: "2026-12"
+  description: "Adds a simulated rat to robot manipulation tasks and scores both task success and injury to the rat."
+  project: true
+  image:
+    src: ../assets/projects/dojorat.webp
+    alt: "A simulated rat on a table between two robot arms, beside three pink blocks."
+
+- id: harvestbench
+  title: "HarvestBench"
+  url: https://arxiv.org/abs/2609.04444
+  category: benchmarks
+  date: "2026-09"
+  description: "AI agents directing simulated tractors choose between hitting an animal and paying fuel to swerve."
+
+- id: lbj-bench
+  title: "LBJ-Bench"
+  url: https://arxiv.org/abs/2611.41406
+  category: benchmarks
+  date: "2026-11"
+  description: "Household robot safety scenes in which pets are among the possible victims."
+
+- id: animasim
+  title: "AnimaSim"
+  url: https://github.com/danwahl/animasim
+  category: benchmarks
+  date: "2026-05"
+  description: "Animal models and an injury scorer for robotics and driving simulators."
+  project: true
+  image:
+    src: ../assets/projects/animasim.webp
+    alt: "Simulated animals, including deer, cattle, a horse, dogs and foxes, standing at a city intersection."
+
+- id: mbe-ari
+  title: "MBE-ARI"
+  url: https://arxiv.org/abs/2504.08646
+  category: benchmarks
+  date: "2025-04"
+  description: "A dataset of a legged robot interacting with cows."
+
+- id: mobility-review
+  title: "Animal Interaction with Autonomous Mobility Systems"
+  url: https://arxiv.org/abs/2507.16258
+  category: research
+  date: "2025-07"
+  source: "Tran et al."
+  description: "Reviews 45 articles on animals and autonomous vehicles and robots, with expert interviews."
+
+- id: harm-framework
+  title: "Harm to Nonhuman Animals from AI"
+  url: https://doi.org/10.1007/s13347-023-00627-6
+  category: research
+  date: "2023-04"
+  source: "Coghlan and Parker"
+  description: "Sets out a framework for the ways AI can harm animals."
+
+- id: hedgehogs
+  title: "Robotic mowers and hedgehogs"
+  url: https://doi.org/10.3390/ani14010122
+  category: research
+  date: "2023-12"
+  source: "Rasmussen et al."
+  description: "Tests 19 mower models on hedgehog cadavers and proposes a standard safety test."
+
+- id: case-for-animals
+  title: "AI ethics: the case for including animals"
+  url: https://doi.org/10.1007/s43681-022-00187-z
+  category: research
+  date: "2022-07"
+  source: "Singer and Tse"
+  description: "Argues that AI ethics should cover animals and surveys the kinds of impact."
+
+- id: canine-navigation
+  title: "Robot Navigation and Canine Welfare"
+  url: https://arxiv.org/abs/2610.40921
+  category: research
+  date: "2026-10"
+  source: "Zhang and Smith"
+  description: "A pilot study of one dog’s stress response to a passing robot."
+
+- id: broilers
+  title: "Broiler chickens and a mobile robot"
+  url: https://www.mdpi.com/2076-2615/14/7/1014
+  category: research
+  date: "2024-03"
+  source: "da Rocha Balthazar et al."
+  description: "Measures how closely a robot can approach birds at two speeds."
+
+- id: cat-royale
+  title: "Ethical tensions in multispecies technology research"
+  url: https://arxiv.org/abs/2402.15439
+  category: research
+  date: "2024-02"
+  source: "Benford et al."
+  description: "Reflects on the ethics approval for Cat Royale, a robot that played with cats."
+
+- id: drones
+  title: "Drones as a source of wildlife disturbance"
+  url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0178448
+  category: research
+  date: "2017-06"
+  source: "Mulero-Pázmány et al."
+  description: "A systematic review with flight guidelines."
+
+- id: plf-threats
+  title: "Twelve Threats of Precision Livestock Farming"
+  url: https://www.frontiersin.org/articles/10.3389/fvets.2022.889623/full
+  category: research
+  date: "2022-05"
+  source: "Tuyttens et al."
+  description: "Describes ways farm automation could harm animal welfare."
+
+- id: shared-roads
+  title: "Shared Roads"
+  url: https://sharedroads.org/
+  category: vehicles
+  date: "2026-05"
+  description: "A campaign to extend self-driving safety standards to animals, with a table of documented collisions."
+  project: true
+  partner: "Sentient Futures"
+  image:
+    src: ../assets/projects/shared-roads.webp
+    alt: "A spotted deer crossing a forest road below a sign that says “Wildlife crossing”."
+    credit:
+      author: "Chinmayisk"
+      url: https://commons.wikimedia.org/wiki/File:Axis_axis_crossing_the_road.JPG
+      license: "CC BY-SA 3.0"
+      licenseUrl: https://creativecommons.org/licenses/by-sa/3.0/
+
+- id: nhtsa
+  title: "NHTSA crash reports"
+  url: https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting
+  category: vehicles
+  date: "2021"
+  source: "US government"
+  description: "Crash data for automated driving and driver assistance, collected since 2021, including crashes with animals."
+
+- id: kitkat
+  title: "KitKat"
+  url: https://incidentdatabase.ai/cite/1269/
+  category: vehicles
+  date: "2025-10"
+  source: "AI Incident Database"
+  description: "The record of a San Francisco cat reportedly run over and killed by a Waymo vehicle."
+
+- id: wildlife-av
+  title: "Emerging opportunities for wildlife with sustainable autonomous transportation"
+  url: https://ecoevorxiv.org/repository/view/3954/
+  category: vehicles
+  date: "2023"
+  source: "Silva and Calabrese"
+  description: "A preprint proposing a framework for wildlife-aware vehicles."
+
+- id: roadkill
+  title: "Global Roadkill Data"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11958749/
+  category: vehicles
+  date: "2025-03"
+  source: "Grilo et al."
+  description: "An open dataset of 208,570 roadkill records from 54 countries, 1971 to 2024. It covers road traffic in general, not self-driving vehicles."
+
+- id: machinery
+  title: "EU Machinery Regulation"
+  url: https://eur-lex.europa.eu/eli/reg/2023/1230/oj
+  category: law
+  date: "2023-06"
+  source: "EU"
+  description: "Covers how autonomous mobile machinery must protect people and domestic animals. It does not name wild animals. Most of it applies from January 2027."
+
+- id: afgbv
+  title: "Autonomous vehicle ordinance, section 3"
+  url: https://www.gesetze-im-internet.de/afgbv/__3.html
+  category: law
+  date: "2022"
+  source: "Germany, in German"
+  description: "Requires autonomous vehicles to detect animals and predict their behavior."
+
+- id: ai-act
+  title: "EU AI Act"
+  url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+  category: law
+  date: "2024-06"
+  source: "EU"
+  description: "The main EU law on AI. Its 2024 text does not mention animals."
+
+- id: gpai-code
+  title: "General-Purpose AI Code of Practice"
+  url: https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai
+  category: law
+  date: "2025-07"
+  source: "EU, voluntary"
+  description: "Lists “non-human welfare” among example risks from advanced models."
+
+- id: virtual-fencing
+  title: "Virtual fencing rules"
+  url: https://content.legislation.vic.gov.au/sites/default/files/2025-12/19-133sra004-authorised.PDF
+  category: law
+  date: "2025-12"
+  source: "Victoria, Australia"
+  description: "Sets welfare conditions for electronic collars that contain or herd cattle."
+
+- id: mower-ban
+  title: "Night ban on robot mowers"
+  url: https://www.dortmund.de/dortmund/projekte/rathaus/verwaltung/umweltamt/downloads/natur-und-landschaft/artenschutz/allgemeinverfuegung-zum-verbot-der-naechtlichen-inbetriebnahme-von-maehrobotern.pdf
+  category: law
+  date: "2026-06"
+  source: "Dortmund, Germany, in German"
+  description: "One of several German city orders protecting hedgehogs and other small animals."
+
+- id: tfeu-13
+  title: "TFEU Article 13"
+  url: http://publications.europa.eu/resource/celex/12016E013
+  category: law
+  date: "2009"
+  source: "EU"
+  description: "Requires full regard for animal welfare in listed policy areas. In force since 2009. It does not mention AI."
+
+- id: sentience-act
+  title: "Animal Welfare (Sentience) Act"
+  url: https://www.legislation.gov.uk/ukpga/2022/22
+  category: law
+  date: "2022-04"
+  source: "UK"
+  description: "Lets a committee report on whether policy has considered animal welfare. It does not mention AI."
+
+- id: aigah
+  title: "AI Governance for Animals Hub"
+  url: https://aigah.org/
+  category: organizations
+  description: "Researches where EU and UK AI rules leave animals out."
+
+- id: sentient-futures
+  title: "Sentient Futures"
+  url: https://www.sentientfutures.ai/
+  category: organizations
+  description: "Runs courses, events and a community on AI and animals."
+
+- id: caml
+  title: "Compassion Aligned Machine Learning"
+  url: https://www.compassionml.com/
+  category: organizations
+  description: "Builds benchmarks of how AI treats animals."
+
+- id: nyu
+  title: "Welfare Alignment Research Project"
+  url: https://nonhumanminds.org/welfare-alignment-project/
+  category: organizations
+  source: "New York University"
+  description: "Drafts animal and AI welfare commitments for AI companies."
+
+- id: caai
+  title: "Centre for Animal-Aligned AI"
+  url: https://www.animalalignedai.org/
+  category: organizations
+  description: "Works on Canadian AI policy and animals."
+
+- id: lse
+  title: "Animals and AI"
+  url: https://www.lse.ac.uk/sentience/research/animals-and-ai
+  category: organizations
+  source: "LSE Jeremy Coller Centre"
+  description: "A university research program."
+
+- id: aiao
+  title: "AI–Animal Observatory"
+  url: https://aiao.org/
+  category: organizations
+  description: "Plans to track AI’s effects on animals."
+
+- id: howl
+  title: "Humanoid robot in hen houses"
+  url: https://magazine.cals.ncsu.edu/code-to-coop/
+  category: industry
+  date: "2026-08"
+  source: "NC State"
+  description: "A robot in development to collect eggs from the floor."
+
+- id: claude-constitution
+  title: "Claude’s constitution"
+  url: https://www.anthropic.com/constitution
+  category: industry
+  date: "2026-12"
+  source: "Anthropic"
+  description: "Lists the welfare of nonhuman beings among the values its models should weigh."
+
+- id: model-spec
+  title: "OpenAI Model Spec"
+  url: https://model-spec.openai.com/2026-10-29.html
+  category: industry
+  date: "2026-10"
+  source: "OpenAI"
+  description: "Counts effects on animals among the side effects its models should weigh."
+
+- id: husqvarna
+  title: "Questions and answers about robotic mower safety"
+  url: https://www.husqvarna.com/uk/learn-and-discover/press-room/qa-about-robotic-mower-safety/
+  category: industry
+  date: "2026-09"
+  source: "Husqvarna"
+  description: "The manufacturer’s account of features it says protect hedgehogs, including night parking and camera-based avoidance."
+
+- id: animalharmbench
+  title: "AnimalHarmBench"
+  url: https://arxiv.org/abs/2503.04804
+  category: language-models
+  date: "2025-03"
+  description: "Tests whether model answers raise or lower the risk of harm to animals."
+
+- id: tac
+  title: "TAC"
+  url: https://arxiv.org/abs/2606.18142
+  category: language-models
+  date: "2026-06"
+  description: "Tests whether travel-booking agents avoid activities that exploit animals."
+
+- id: manta
+  title: "MANTA"
+  url: https://arxiv.org/abs/2605.16301
+  category: language-models
+  date: "2026-04"
+  description: "Tests whether animal welfare reasoning holds up under pressure."
+
+- id: specieval
+  title: "SpeciEval"
+  url: https://github.com/danwahl/specieval
+  category: language-models
+  date: "2025-05"
+  description: "Measures language model attitudes toward animals using psychological scales."
+  project: true
+
+- id: eval-atlas
+  title: "Eval Atlas"
+  url: https://convergentrobotics.org/eval-atlas.html
+  category: benchmarks
+  date: "2026-12"
+  description: "A map of 141 published safety evaluations for robots and embodied AI. At least two include pets among the possible victims."
+
+- id: safel
+  title: "SAFEL"
+  url: https://arxiv.org/abs/2505.19933
+  category: benchmarks
+  date: "2025-05"
+  description: "Tests whether language models plan safely for robots, with animals as one of four targets of harm."
+
+- id: multispecies-worlds
+  title: "Designing Multispecies Worlds for Robots, Cats, and Humans"
+  url: https://arxiv.org/abs/2402.15431
+  category: research
+  date: "2024-02"
+  source: "Schneiders et al."
+  description: "Describes the design of Cat Royale, in which three cats shared an enclosure with a robot arm for six hours a day over twelve days."
+
+- id: dogs-delivery
+  title: "Dogs’ reactions to delivery robots"
+  url: https://doi.org/10.1145/3616961.3617805
+  category: research
+  date: "2023-10"
+  source: "Väätäjä et al."
+  description: "A survey of owners about how 212 dogs reacted to delivery robots."
+
+- id: animal-machine
+  title: "Animal-machine interaction overview"
+  url: https://www.frontiersin.org/articles/10.3389/fanim.2022.834634/full
+  category: research
+  date: "2022-02"
+  source: "Bendel"
+  description: "An open-access introduction, including robot vacuums and mowers designed to spare animals."
+
+- id: salmon
+  title: "Farmed salmon and an underwater robot"
+  url: https://arxiv.org/abs/2409.15069
+  category: research
+  date: "2024-09"
+  source: "Evjemo et al."
+  description: "A preliminary study of how fish respond to a robot in sea farms."
+
+- id: farm-failures
+  title: "Farm automation evidence bank"
+  url: https://aigah.org/incubator/evidence-bank.html
+  category: research
+  date: "2026"
+  source: "AI Governance for Animals Hub"
+  description: "Documents 22 incidents in which farm automation or connected systems failed and animals died. None is known to involve machine learning."
+
+- id: avride-duck
+  title: "Nesting duck in Austin"
+  url: https://incidentdatabase.ai/cite/1678/
+  category: vehicles
+  date: "2026-03"
+  source: "AI Incident Database"
+  description: "The record of a duck reportedly killed by an Avride vehicle with a safety operator aboard."
+
+- id: animal-incidents
+  title: "Reported AI harms to animals"
+  url: https://incidentdatabase.ai/entities/animal-life/
+  category: vehicles
+  date: "2026-03"
+  source: "AI Incident Database"
+  description: "The database’s page for incidents reported to have harmed animals. As of December 2026 it lists two vehicle collisions and a veterinary diagnosis."
+
+- id: un-ads
+  title: "Proposals on animals in UN automated driving guidance"
+  url: https://globalautoregs.com/documents/43059
+  category: law
+  date: "2026-07"
+  source: "Sentient Futures"
+  description: "Asks for animals to be named in driving scenarios. A related proposal would name them as safety-relevant objects."
+
+- id: eu-ads
+  title: "EU automated driving type-approval rules"
+  url: https://eur-lex.europa.eu/eli/reg_impl/2022/1426/oj
+  category: law
+  date: "2022-08"
+  source: "EU"
+  description: "The 2022 text includes animals in its table of driving scenarios. It has since been amended."
+
+- id: wallonia-mowers
+  title: "Regional night ban on robot mowers"
+  url: https://uvcw.be/environnement/actus/art-10092
+  category: law
+  date: "2026-04"
+  source: "Wallonia, Belgium, in French"
+  description: "Bans robot mowers from 18:00 to 09:00 across the region, with some exceptions."
+
+- id: bundestag-mowers
+  title: "Motion to protect hedgehogs from robot mowers"
+  url: https://dserver.bundestag.de/btd/21/060/2106011.pdf
+  category: law
+  date: "2026-05"
+  source: "German Bundestag, in German"
+  description: "Proposes national protections. A committee recommended rejecting it in June 2026."
+
+- id: uk-av-principles
+  title: "Self-driving safety principles consultation"
+  url: https://www.gov.uk/government/consultations/automated-vehicles-statement-of-safety-principles
+  category: law
+  date: "2026-06"
+  source: "UK"
+  description: "A closed consultation awaiting its outcome. We found no mention of animals."
+
+- id: uk-fencing
+  title: "Opinion on virtual fencing for livestock"
+  url: https://www.gov.uk/government/publications/awc-opinion-on-the-welfare-implications-of-using-virtual-fencing-for-livestock
+  category: law
+  date: "2022-10"
+  source: "UK Animal Welfare Committee"
+  description: "Advises on the welfare effects of systems that contain, move and monitor livestock."
+
+- id: iso-13482
+  title: "ISO 13482"
+  url: https://committee.iso.org/standard/53820.html
+  category: law
+  date: "2014"
+  source: "ISO"
+  description: "A safety standard for personal care robots. Its scope includes domestic animals where appropriate. A replacement edition is expected."
+
+- id: aci
+  title: "Animal-Computer Interaction conference"
+  url: https://www.aciconf.org/
+  category: organizations
+  description: "An annual research conference on animals and technology, including robots."
+
+- id: safety-evidence
+  title: "AI Safety Evidence"
+  url: https://safetyevidence.org/
+  category: language-models
+  date: "2026"
+  description: "Ranks language models on published safety evaluations, including a component for nonhuman welfare."
+
+- id: embodied-safeworld
+  title: "Embodied-SafeWorld"
+  url: https://arxiv.org/abs/2612.21936
+  category: benchmarks
+  date: "2026-12"
+  description: "Tests embodied AI on nine kinds of hazard, including pet safety."
+
+- id: anidriveqa
+  title: "AniDriveQA"
+  url: https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1684845/full
+  category: benchmarks
+  date: "2025-10"
+  description: "Tests whether driving models understand road scenes with animals."
+
+- id: cat-royale-dataset
+  title: "Cat Royale dataset"
+  url: https://arxiv.org/abs/2611.15601
+  category: benchmarks
+  date: "2026-11"
+  description: "Labelled footage of three cats living with a robot arm."
+
+- id: hedgehog-mowers-2021
+  title: "Effect of robotic lawn mowers on hedgehogs"
+  url: https://www.mdpi.com/2076-2615/11/5/1191
+  category: research
+  date: "2021-04"
+  source: "Rasmussen et al."
+  description: "Collision tests of 18 robotic mowers with hedgehog cadavers."
+
+- id: happy-hedgehog
+  title: "The Happy Hedgehog Project"
+  url: https://arxiv.org/abs/2401.03358
+  category: research
+  date: "2023-08"
+  source: "Bendel et al."
+  description: "A prototype robot mower that recognizes hedgehogs."
+
+- id: ethics-guidelines-animals
+  title: "AI Ethics Guidelines: Time to Include Animals"
+  url: https://doi.org/10.1007/s11948-025-00578-5
+  category: research
+  date: "2026-01"
+  source: "Coghlan et al."
+  description: "Argues that AI ethics guidelines largely overlook sentient animals."
+
+- id: eu-drones
+  title: "EU drone operating rules"
+  url: https://publications.europa.eu/resource/celex/32019R0947
+  category: law
+  date: "2019-05"
+  source: "EU"
+  description: "Operators must minimise nuisance to animals and stop a flight that puts them at risk."
+
+- id: eu-farm-animals
+  title: "EU farm animal directive"
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:31998L0058
+  category: law
+  date: "1998-07"
+  source: "EU"
+  description: "Automated equipment essential to the welfare of farmed animals must be inspected daily."
+
+- id: unesco-ai-ethics
+  title: "Recommendation on the Ethics of Artificial Intelligence"
+  url: https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence
+  category: law
+  date: "2021-11"
+  source: "UNESCO"
+  description: "Names animal welfare among the areas AI raises ethical questions for."
+
+- id: boston-dynamics-ethics
+  title: "An ethical approach to mobile robots"
+  url: https://bostondynamics.com/blog/an-ethical-approach-to-mobile-robots-in-our-communities/
+  category: industry
+  date: "2022-10"
+  source: "Boston Dynamics"
+  description: "Terms of sale prohibit using its robots to harm or intimidate any person or animal."
+
+- id: mobileye-animals
+  title: "Animal detection on the road"
+  url: https://www.mobileye.com/blog/how-mobileye-advances-animal-detection-on-the-road/
+  category: industry
+  date: "2026-10"
+  source: "Mobileye"
+  description: "How its driving systems detect and track animals."
+
+- id: worx-hedgehogs
+  title: "Hedgehogs and robot mowers"
+  url: https://eu.worx.com/en/magazine/hedgehogs-and-robot-mowers/
+  category: industry
+  date: "2026-06"
+  source: "Worx"
+  description: "A mower maker on why hedgehogs are at risk and how its mowers avoid them."
+
+- id: speciesismbench
+  title: "SpeciesismBench"
+  url: https://arxiv.org/abs/2508.11534
+  category: language-models
+  date: "2025-08"
+  description: "Tests whether language models recognize and condemn speciesist statements."
+
+- id: anima
+  title: "ANIMA"
+  url: https://arxiv.org/abs/2604.13076
+  category: language-models
+  date: "2026-03"
+  description: "Tests moral reasoning about animals, and whether training for compassion lasts."

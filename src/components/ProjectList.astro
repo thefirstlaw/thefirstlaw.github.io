@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import SpeciEvalChart from './SpeciEvalChart.astro';
+import { formatDate } from '../data/resources';
+
+interface Props {
+	items: CollectionEntry<'resources'>[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol role="list">
+	{
+		items.map(({ id, data }) => {
+			const meta = [data.partner && `Project with ${data.partner}`, data.date && formatDate(data.date)]
+				.filter(Boolean)
+				.join(', ');
+			return (
+				<li>
+					<div>
+						<a class="title" href={data.url}>{data.title}</a>{' '}
+						{meta && <span class="meta">{meta}</span>}
+						<p>{data.description}</p>
+					</div>
+					{(id === 'specieval' || data.image) && (
+						<figure>
+							{/* Skipped by the Tab key, since the title is the same link. */}
+							<a href={data.url} tabindex="-1">
+								{id === 'specieval' && <SpeciEvalChart />}
+								{data.image && (
+									<Image
+										src={data.image.src}
+										alt={data.image.alt}
+										title={data.image.credit && `Photo: ${data.image.credit.author}, ${data.image.credit.license}, cropped`}
+										widths={[288, 576, 1120]}
+										sizes="(min-width: 40rem) 16rem, 100vw"
+									/>
+								)}
+							</a>
+						</figure>
+					)}
+				</li>
+			);
+		})
+	}
+</ol>
+
+<style>
+	ol {
+		display: grid;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: item;
+	}
+
+	li {
+		position: relative;
+		padding-left: 2.5rem;
+		counter-increment: item;
+	}
+
+	li::before {
+		content: '(' counter(item, lower-alpha) ')';
+		position: absolute;
+		left: 0;
+	}
+
+	p {
+		margin: 0.25rem 0 0;
+		color: var(--muted);
+	}
+
+	.title {
+		margin-right: 0.5rem;
+	}
+
+	/* Moves to its own line whole when it does not fit beside the title. */
+	.meta {
+		display: inline-block;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	figure {
+		margin: 0.75rem 0 0;
+	}
+
+	figure a {
+		display: block;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 40rem) {
+		li {
+			display: grid;
+			grid-template-columns: 1fr 16rem;
+			gap: 2rem;
+		}
+
+		figure {
+			margin-top: 0.25rem;
+		}
+	}
+</style>

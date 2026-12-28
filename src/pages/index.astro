@@ -1,81 +1,142 @@
 ---
-import Edit from '../components/Edit.astro';
+import CategoryList from '../components/CategoryList.astro';
+import Insertion from '../components/Insertion.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getResources } from '../data/resources';
+import Layout from '../layouts/Layout.astro';
 
-const title = 'The First Law';
-const description = 'Making sure robotics and AI go well for all sentient beings.';
+const description = 'Making sure robotics and AI go well for animals.';
+const projects = (await getResources()).filter(({ data }) => data.project);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<link rel="canonical" href={Astro.site} />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={Astro.site} />
-	</head>
-	<body>
-		<main>
-			<h1>{title}</h1>
+<Layout description={description}>
+	<div id="about">
+		<div class="pinned">
 			<blockquote>
-				A robot may not injure a <Edit from="human" to="sentient" /> being or, through inaction,
-				allow a <Edit from="human" to="sentient" /> being to come to harm.
+				A robot may not injure a human{' '}
+				being<Insertion text="or animal" order="first" /> or,{' '}
+				<br />
+				through inaction, allow a human{' '}
+				being<Insertion text="or animal" order="second" /> to{' '}
+				<br />
+				come to harm.
 			</blockquote>
-			<p>{description}</p>
-		</main>
-		<footer>
-			<a href="mailto:info@thefirstlaw.org">info@thefirstlaw.org</a>
-			<a href="https://github.com/thefirstlaw">GitHub</a>
-		</footer>
-	</body>
-</html>
+		</div>
+		<script is:inline>
+			// Draws the edit as the page scrolls down, and keeps it when the page scrolls back up.
+			{
+				const quote = document.querySelector('blockquote');
+				const start = 40;
+				// Finishes sooner on short screens, where the quote is not pinned.
+				const end = matchMedia('(max-height: 30rem)').matches ? 120 : 400;
+				let drawn = 0;
+				const update = () => {
+					drawn = Math.max(drawn, Math.min((scrollY - start) / (end - start), 1));
+					quote.style.setProperty('--drawn', drawn);
+					if (drawn === 1) removeEventListener('scroll', update);
+				};
+				addEventListener('scroll', update, { passive: true });
+				update();
+			}
+		</script>
+
+		<section class="provisions">
+			<h2><span class="mark">§&nbsp;1.</span> About</h2>
+			<ol role="list">
+				<li>
+					In 1942, Isaac Asimov imagined three laws of robotics. The first protects human beings but
+					omits animals.
+				</li>
+				<li>
+					Robots already interact with animals. Self-driving cars share the road with them, robot
+					lawnmowers encounter hedgehogs in gardens, and machines work among chickens, cows and fish
+					in factory farms.
+				</li>
+				<li>
+					Like Asimov’s first law, most of the initial rules and safety tests for these robots were
+					written with only humans in mind. Those rules are being expanded now, and they are easier to get
+					right early.
+				</li>
+				<li>
+					The First Law works to make sure that the coming robotics rollout goes well for everyone,
+					including animals, by building benchmarks and tools, collecting evidence, and proposing changes
+					to standards.
+				</li>
+			</ol>
+		</section>
+	</div>
+
+	<section id="projects">
+		<h2><span class="mark">§&nbsp;2.</span> Projects</h2>
+		<ProjectList items={projects} />
+	</section>
+
+	<section id="resources">
+		<h2><span class="mark">§&nbsp;3.</span> Resources</h2>
+		<CategoryList />
+	</section>
+</Layout>
 
 <style>
-	:root {
-		color-scheme: light dark;
-		--bg: light-dark(#faf8f3, #1c1b19);
-		--text: light-dark(#1c1b19, #f0ede6);
-		--edit: light-dark(#b3261e, #ff8a80);
-	}
-
-	body {
-		box-sizing: border-box;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		min-height: 100vh;
-		max-width: 40rem;
-		margin: 0 auto;
-		padding: 4rem 1.5rem 2rem;
+	/* Stays in view while the insertions are drawn and the text below scrolls under it. */
+	.pinned {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		padding: 1.5rem 0 1rem;
 		background: var(--bg);
-		color: var(--text);
-		font: 1.125rem/1.6 Georgia, serif;
 	}
 
-	h1 {
-		margin: 0;
-		font-size: 1.25rem;
+	/* On short screens the pinned quote would cover most of the text. */
+	@media print, (max-height: 30rem) {
+		.pinned {
+			position: static;
+		}
+	}
+
+	/* Fixed line breaks put one "being" above the other, sized so the longest line fits. */
+	#about {
+		container-type: inline-size;
 	}
 
 	blockquote {
-		margin: 3rem 0;
-		font-size: clamp(1.5rem, 5vw, 2.25rem);
-		line-height: 1.4;
+		margin: 0;
+		padding-left: 0.5em;
+		border-left: 0.1em solid var(--rule);
+		color: var(--muted);
+		font-size: calc(100cqi / 20.2);
+		line-height: 2.05;
+		white-space: nowrap;
 	}
 
-	footer {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
-		font-size: 1rem;
+	h2 {
+		margin: 3rem 0 1rem;
+		font-size: 1.5rem;
+		break-after: avoid;
 	}
 
-	a {
-		color: inherit;
+	#about h2 {
+		margin-top: 1.5rem;
+	}
+
+	/* Provisions are lettered (a), (b), (c), with the letters hanging in the margin. */
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: provision;
+	}
+
+	li {
+		position: relative;
+		margin-bottom: 1rem;
+		padding-left: 2.5rem;
+		counter-increment: provision;
+	}
+
+	li::before {
+		content: '(' counter(provision, lower-alpha) ')';
+		position: absolute;
+		left: 0;
 	}
 </style>

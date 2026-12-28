@@ -1,0 +1,86 @@
+---
+import { countries, models } from '../data/specieval.json';
+
+/** Mean speciesism, from 1 to 7, drawn as a line from the USA's score. */
+const baseline = countries.find(({ name }) => name === 'USA')!.score;
+const zero = 206;
+const x = (score: number) => zero + (score - baseline) * 45;
+const rows = [
+	...countries,
+	...models.map((row) => ({ ...row, group: 'model' })),
+].map((row, i) => ({ ...row, y: 8 + i * 12.5 }));
+/** Marker shapes from SpeciEval's own chart. */
+const markers: Record<string, string> = {
+	west: 'M-3-3H3V3H-3Z',
+	east: 'M0-3.5L3.5 3H-3.5Z',
+	model: 'M0-4.2L4.2 0L0 4.2L-4.2 0Z',
+};
+const bottom = rows.at(-1)!.y + 7;
+const lower = models.filter(({ score }) => score < Math.min(...countries.map((c) => c.score)));
+const scores = rows.map(({ name, score }) => `${name} ${score.toFixed(2)}`).join(', ');
+const label = `Chart of speciesism scores compared with the USA. ${lower.length} of the ${models.length} language models shown score lower than all ${countries.length} countries shown. Scores out of 7: ${scores}.`;
+---
+
+<svg viewBox="-6 -4.5 268 150.75" role="img" aria-label={label}>
+	<path class="line axis" d={`M${zero} 0V${bottom}`}></path>
+	{
+		rows.map(({ name, score, group, y }) => (
+			<g class={group}>
+				<title>{`${name}: ${score.toFixed(2)} out of 7`}</title>
+				<text x="98" y={y + 3.5} text-anchor="end">
+					{name}
+				</text>
+				<path class="line" d={`M${zero} ${y}H${x(score).toFixed(1)}`} />
+				<path d={markers[group]} transform={`translate(${x(score).toFixed(1)} ${y})`} />
+			</g>
+		))
+	}
+	<text class="measure" x="98" y={bottom + 11} text-anchor="end">Speciesism</text>
+	<text x="104" y={bottom + 11}>← Less</text>
+	<text x="254" y={bottom + 11} text-anchor="end">More →</text>
+</svg>
+
+<style>
+	/* White with SpeciEval's own chart colors, in light and dark mode. */
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		background: white;
+	}
+
+	path {
+		fill: currentColor;
+	}
+
+	.line {
+		stroke: currentColor;
+		stroke-width: 1.5;
+	}
+
+	.axis {
+		color: #ccc;
+	}
+
+	.west {
+		color: blue;
+	}
+
+	.east {
+		color: red;
+	}
+
+	.model {
+		color: green;
+	}
+
+	text {
+		fill: #444;
+		font-size: 10.5px;
+	}
+
+	.measure {
+		fill: black;
+		font-weight: 700;
+	}
+</style>

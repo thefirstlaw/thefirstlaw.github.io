@@ -1,0 +1,196 @@
+---
+import { Font } from 'astro:assets';
+import Seal from '../components/Seal.astro';
+import '../styles/global.css';
+
+interface Props {
+	description: string;
+}
+
+const site = 'The First Law';
+const { description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<Font cssVariable="--font-text" preload />
+		<Font cssVariable="--font-handwriting" preload />
+		<title>{site}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={site} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+	</head>
+	<body>
+		<header>
+			<h1 class="title"><a href="/"><Seal />{site}</a></h1>
+			<button type="button" popovertarget="menu" aria-label="Menu">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+			</button>
+			<nav id="menu" popover>
+				<a href="#about">About</a>
+				<a href="#projects">Projects</a>
+				<a href="#resources">Resources</a>
+				<a href="#contact">Contact</a>
+			</nav>
+			<script is:inline>
+				// Closes the menu after following a link within the page, or when the screen widens.
+				{
+					const menu = document.getElementById('menu');
+					const close = () => {
+						if (menu.hidePopover && menu.matches(':popover-open')) menu.hidePopover();
+					};
+					menu.addEventListener('click', ({ target }) => {
+						if (target.closest('a')) close();
+					});
+					matchMedia('(max-width: 40rem)').addEventListener('change', close);
+				}
+			</script>
+		</header>
+		<main>
+			<slot />
+		</main>
+		<footer id="contact">
+			<h2><span class="mark">§&nbsp;4.</span> Contact</h2>
+			<ul role="list">
+				<li><a href="mailto:info@thefirstlaw.org">info@thefirstlaw.org</a></li>
+			</ul>
+		</footer>
+	</body>
+</html>
+
+<style>
+	header,
+	nav,
+	footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+	}
+
+	header {
+		align-items: baseline;
+		justify-content: space-between;
+	}
+
+	header a {
+		text-decoration: none;
+	}
+
+	.title {
+		margin: 0;
+		font-size: clamp(1.5rem, 7vw, 2.25rem);
+		font-weight: bold;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+	}
+
+	.title a {
+		display: flex;
+		align-items: baseline;
+		gap: 0.4em;
+		/* Leaves room for the seal, which hangs below the baseline. */
+		padding-bottom: calc((1.3em - 1cap) / 2);
+	}
+
+	/* The popover is the menu on small screens. On larger ones its links are always shown. */
+	nav {
+		position: static;
+		width: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		overflow: visible;
+	}
+
+	button {
+		display: none;
+		align-self: center;
+		padding: 0.5rem;
+		margin-right: -0.5rem;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	button svg {
+		display: block;
+		width: 1.75rem;
+		height: 1.75rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+	}
+
+	@supports selector(:popover-open) {
+		@media (max-width: 40rem) {
+			header {
+				flex-wrap: nowrap;
+			}
+
+			button {
+				display: block;
+			}
+
+			nav {
+				position: absolute;
+				inset: 5rem 1.5rem auto auto;
+				flex-direction: column;
+				gap: 0;
+				min-width: 11rem;
+				padding: 0.5rem 0;
+				border: 1px solid var(--text);
+				background: var(--bg);
+			}
+
+			nav:not(:popover-open) {
+				display: none;
+			}
+
+			nav a {
+				padding: 0.6rem 1.25rem;
+				text-decoration: none;
+			}
+		}
+	}
+
+	footer {
+		margin-top: 3rem;
+	}
+
+	footer h2 {
+		flex-basis: 100%;
+		margin: 0;
+		font-size: 1.5rem;
+	}
+
+	/* Lines up with the lists in Resources. */
+	footer ul {
+		margin: 0;
+		padding: 0 0 0 2.5rem;
+		list-style: none;
+	}
+
+	footer li {
+		position: relative;
+		padding-left: 1.25rem;
+	}
+
+	footer li::before {
+		content: '•';
+		position: absolute;
+		left: 0;
+		color: var(--muted);
+	}
+</style>

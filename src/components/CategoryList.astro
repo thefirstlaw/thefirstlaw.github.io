@@ -1,0 +1,104 @@
+---
+import { categories } from '../data/categories';
+import { formatDate, getResources } from '../data/resources';
+
+const resources = (await getResources()).filter(({ data }) => !data.project);
+const groups = categories.map((category) => ({
+	...category,
+	items: resources.filter(({ data }) => data.category === category.id),
+}));
+---
+
+<ol role="list">
+	{
+		groups.map(({ id, title, description, items }) => (
+			<li id={id}>
+				<h3>{title}</h3>
+				<p>{description}</p>
+				<ul role="list">
+					{items.map(({ data }) => {
+						const meta = [data.source, data.date && formatDate(data.date)]
+							.filter(Boolean)
+							.join(', ');
+						return (
+							<li>
+								<a href={data.url}>{data.title}</a>{' '}
+								{meta && <span class="meta">{meta}</span>}
+							</li>
+						);
+					})}
+				</ul>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	ol,
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+	}
+
+	li::before {
+		position: absolute;
+		left: 0;
+	}
+
+	ol {
+		counter-reset: item;
+	}
+
+	ol > li {
+		padding-left: 2.5rem;
+		counter-increment: item;
+		margin-bottom: 1.75rem;
+	}
+
+	ol > li::before {
+		content: '(' counter(item, lower-alpha) ')';
+	}
+
+	ul {
+		margin-top: 0.5rem;
+	}
+
+	ul > li {
+		padding-left: 1.25rem;
+		margin-bottom: 0.25rem;
+	}
+
+	ul > li::before {
+		content: '•';
+		color: var(--muted);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: inherit;
+		font-weight: normal;
+		break-after: avoid;
+	}
+
+	p {
+		margin: 0.25rem 0 0;
+		color: var(--muted);
+		break-after: avoid;
+	}
+
+	a {
+		margin-right: 0.5rem;
+	}
+
+	/* Moves to its own line whole when it does not fit beside the title. */
+	.meta {
+		display: inline-block;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+</style>

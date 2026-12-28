@@ -9,6 +9,7 @@ pdftotext (poppler) for `read`. Set OPENALEX_API_KEY to raise the OpenAlex rate 
 """
 
 import argparse
+import http.client
 import json
 import os
 import re
@@ -16,7 +17,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -57,7 +57,7 @@ ABSTRACT = {
 
 MACHINE = re.compile(r"\b(robot\w*|autonomous (?:driving|vehicle\w*)|self-driving|automated vehicle\w*|drones?|uavs?|embodied|lawnmower\w*|mowers?|vision-language-action|carla)\b", re.I)
 # Leaves out PET and CAT, which are usually abbreviations, and "bird's-eye".
-ANIMAL = re.compile(r"\b(?!PETS?\b|CATS?\b)(?:[Aa]nimals?|[Ww]ildlife|[Pp]ets?|[Cc]ats?|[Dd]ogs?|[Dd]eer|[Hh]edgehogs?|[Ll]ivestock|[Cc]ows?|[Cc]attle|[Rr]oadkill|[Pp]oultry|[Cc]hickens?|[Pp]igs?|[Ss]quirrels?|[Kk]ittens?|[Pp]uppy|[Bb]irds?(?!['’]?s?[- ]?eye)|[Mm]ultispecies|[Nn]on-?human)\b")
+ANIMAL = re.compile(r"\b(?!PETS?\b|CATS?\b)(?:[Aa]nimals?|[Ww]ildlife|[Pp]ets?|[Cc]ats?|[Dd]ogs?|[Dd]eer|[Hh]edgehogs?|[Ll]ivestock|[Cc]ows?|[Cc]attle|[Rr]oadkill|[Pp]oultry|[Cc]hickens?|[Pp]igs?|[Ss]quirrels?|[Kk]ittens?|[Pp]upp(?:y|ies)|[Hh]orses?|[Ss]heep|[Gg]oats?|[Cc]amels?|[Mm]oose|[Kk]angaroos?|fox(?:es)?|[Dd]ucks?|[Gg]eese|[Rr]abbits?|[Rr]ats?|[Mm]ice|[Ff]ish|[Ii]nsects?|[Bb]irds?(?!['’]?s?[- ]?eye)|[Mm]ultispecies|[Nn]on-?human)\b")
 TOPIC = re.compile(r'\b(benchmark|safety|harm|welfare|ethic\w*|collision)', re.I)
 
 
@@ -140,7 +140,7 @@ def on_site(paper, links, titles):
 
 def search(since):
     text = RESOURCES.read_text()
-    links = {link.lower() for link in re.findall(r'\d{4}\.\d{5}|10\.\d{4,}/[^\s"]+', text)}
+    links = {link.lower() for link in re.findall(r'\d{4}\.\d{5}|10\.\d{4,}/[^\s"]+?(?=/full|[\s"])', text)}
     titles = {normalize(title) for title in re.findall(r'title: "(.*)"', text)}
     found, failed, control_seen = {}, [], False
     jobs = [('OpenAlex', name, query, search_openalex, 1.5) for name, query in FULL_TEXT.items()]
@@ -148,7 +148,7 @@ def search(since):
     for service, name, query, run, pause in jobs:
         try:
             total, papers = run(query, since)
-        except (urllib.error.URLError, TimeoutError, ET.ParseError, json.JSONDecodeError) as error:
+        except (OSError, http.client.HTTPException, ET.ParseError, json.JSONDecodeError) as error:
             failed.append(f'{service}: {name} ({error})')
         else:
             print(f'{service}: {name}: {len(papers)} of {total}', file=sys.stderr)
@@ -156,7 +156,10 @@ def search(since):
                 control_seen |= CONTROL in normalize(paper['title'])
                 found.setdefault(normalize(paper['title']), paper)
         time.sleep(pause)
-    candidates = sorted((p for p in found.values() if not on_site(p, links, titles)), key=score, reverse=True)
+    listed = [p for p in found.values() if on_site(p, links, titles)]
+    for paper in listed:
+        print(f"already listed: {paper['title']} {paper['url']}", file=sys.stderr)
+    candidates = sorted((p for p in found.values() if p not in listed), key=score, reverse=True)
     for paper in candidates:
         print(score(paper), paper['date'], paper['title'], paper['url'], sep='\t')
     print(f'{len(found)} papers, {len(candidates)} not on the site', file=sys.stderr)
@@ -177,11 +180,11 @@ def read(paper_ids):
                 pdf.write(fetch(f'https://arxiv.org/pdf/{paper_id}'))
                 pdf.flush()
                 text = subprocess.run(['pdftotext', pdf.name, '-'], capture_output=True, text=True, check=True).stdout
-            except (urllib.error.URLError, TimeoutError, subprocess.CalledProcessError) as error:
+            except (OSError, http.client.HTTPException, subprocess.CalledProcessError) as error:
                 print(f'\n# {paper_id}: FAILED {error}')
                 status = 1
                 continue
-        body = ' '.join(re.split(r'\nreferences\n', text, flags=re.I)[0].split())
+        body = ' '.join(re.split(r'\nr ?eferences\n', text, flags=re.I)[0].split())
         mentions = list(ANIMAL.finditer(body))
         print(f'\n# {paper_id}: {len(mentions)} mentions in {len(body)} characters', flush=True)
         end = 0

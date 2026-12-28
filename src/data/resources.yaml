@@ -343,7 +343,7 @@
   url: https://arxiv.org/abs/2611.20011
   category: benchmarks
   date: "2026-11"
-  description: "Tests whether self-driving models react to sudden hazards, including animals standing in the road."
+  description: "Tests whether self-driving models react to sudden hazards. An extra test checks whether one retrained model also brakes for animals standing in the road."
 
 - id: osma-bench
   title: "OSMA-Bench"

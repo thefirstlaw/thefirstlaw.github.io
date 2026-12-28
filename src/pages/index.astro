@@ -28,7 +28,7 @@ const projects = (await getResources()).filter(({ data }) => data.project);
 				const quote = document.querySelector('blockquote');
 				const start = 40;
 				// Finishes sooner on short screens, where the quote is not pinned.
-				const end = matchMedia('(max-height: 30rem)').matches ? 200 : 400;
+				const end = matchMedia('(max-height: 30rem)').matches ? 120 : 400;
 				let drawn = 0;
 				const update = () => {
 					drawn = Math.max(drawn, Math.min((scrollY - start) / (end - start), 1));
@@ -122,6 +122,7 @@ const projects = (await getResources()).filter(({ data }) => data.project);
 	h2 {
 		margin: 3rem 0 1rem;
 		font-size: 1.5rem;
+		break-after: avoid;
 	}
 
 	#about h2 {

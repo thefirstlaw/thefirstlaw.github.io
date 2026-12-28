@@ -17,7 +17,8 @@ const markers: Record<string, string> = {
 };
 const bottom = rows.at(-1)!.y + 7;
 const lower = models.filter(({ score }) => score < Math.min(...countries.map((c) => c.score)));
-const label = `Chart of speciesism scores compared with the USA. ${lower.length} of the ${models.length} language models shown score lower than all ${countries.length} countries shown.`;
+const scores = rows.map(({ name, score }) => `${name} ${score.toFixed(2)}`).join(', ');
+const label = `Chart of speciesism scores compared with the USA. ${lower.length} of the ${models.length} language models shown score lower than all ${countries.length} countries shown. Scores out of 7: ${scores}.`;
 ---
 
 <svg viewBox="-6 -4.5 268 150.75" role="img" aria-label={label}>

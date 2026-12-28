@@ -65,6 +65,30 @@
   source: "Rasmussen et al."
   description: "Tests 19 mower models on hedgehog cadavers and proposes a standard safety test."
 
+- id: animal-welfare-robotics
+  title: "AI and Robotics for Animal Welfare"
+  url: https://doi.org/10.71389/kcfq8483
+  category: research
+  date: "2026-12"
+  source: "Bendel"
+  description: "Examines encounters between animals and machines in homes, farms, traffic and nature."
+
+- id: hedgehog-reactions
+  title: "Hedgehogs’ reactions to robotic mowers"
+  url: https://doi.org/10.3390/ani14010002
+  category: research
+  date: "2023-12"
+  source: "Rasmussen et al."
+  description: "Observes how 50 live hedgehogs responded to an approaching, disarmed mower."
+
+- id: hedgehog-injuries
+  title: "Cut injuries in hedgehogs in Germany"
+  url: https://doi.org/10.3390/ani14010057
+  category: research
+  date: "2023-12"
+  source: "Berger"
+  description: "Collects 370 cases of hedgehogs cut by garden equipment, reported by care centers over 16 months."
+
 - id: case-for-animals
   title: "AI ethics: the case for including animals"
   url: https://doi.org/10.1007/s43681-022-00187-z
@@ -313,6 +337,34 @@
   category: benchmarks
   date: "2026-04"
   description: "Simulated tests for self-driving systems, including ten routes where an animal crosses the road instead of a pedestrian."
+
+- id: reactbench-ad
+  title: "ReactBench-AD"
+  url: https://arxiv.org/abs/2611.20011
+  category: benchmarks
+  date: "2026-11"
+  description: "Tests whether self-driving models react to sudden hazards, including animals standing in the road."
+
+- id: osma-bench
+  title: "OSMA-Bench"
+  url: https://arxiv.org/abs/2610.34674
+  category: benchmarks
+  date: "2026-10"
+  description: "Tests whether household robots move more carefully near people, dogs and cats than near objects."
+
+- id: nureasoning
+  title: "nuReasoning"
+  url: https://arxiv.org/abs/2605.31572
+  category: benchmarks
+  date: "2026-05"
+  description: "A dataset of rare driving situations, with animals on the road as one category."
+
+- id: safemind
+  title: "SafeMind"
+  url: https://arxiv.org/abs/2509.25885
+  category: benchmarks
+  date: "2025-09"
+  description: "Tests how safely language models plan for robots. Its examples include a cat inside a microwave."
 
 - id: eval-atlas
   title: "Eval Atlas"

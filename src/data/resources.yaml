@@ -307,6 +307,13 @@
   description: "Measures language model attitudes toward animals using psychological scales."
   project: true
 
+- id: fail2drive
+  title: "Fail2Drive"
+  url: https://github.com/autonomousvision/fail2drive
+  category: benchmarks
+  date: "2026-04"
+  description: "Simulated tests for self-driving systems, including ten routes where an animal crosses the road instead of a pedestrian."
+
 - id: eval-atlas
   title: "Eval Atlas"
   url: https://convergentrobotics.org/eval-atlas.html

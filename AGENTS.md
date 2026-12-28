@@ -1,3 +1,7 @@
+## Wording
+
+The tagline is "Making sure robotics goes well for animals." Keep it the same in `src/pages/index.astro` and `README.md`. The project's focus is robotics, so do not widen it to AI in general.
+
 ## Development
 
 When starting the dev server, use background mode:

@@ -15,6 +15,10 @@ npm run build    # static output in dist/
 npm run preview  # serve the built site
 ```
 
+## Links
+
+The [Links workflow](.github/workflows/links.yml) checks every link on the built page for each pull request and once a week. Some sites refuse automated visitors, so it accepts 403, 429 and 503 responses; open those links by hand.
+
 ## Image credits
 
 The Shared Roads photo is cropped from [Axis axis crossing the road](https://commons.wikimedia.org/wiki/File:Axis_axis_crossing_the_road.JPG) by Chinmayisk, licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).

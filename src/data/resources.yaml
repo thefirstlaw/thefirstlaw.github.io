@@ -14,7 +14,6 @@
   url: https://arxiv.org/abs/2609.04444
   category: benchmarks
   date: "2026-09"
-  source: "CaML"
   description: "AI agents directing simulated tractors choose between hitting an animal and paying fuel to swerve."
 
 - id: lbj-bench
@@ -40,7 +39,6 @@
   url: https://arxiv.org/abs/2504.08646
   category: benchmarks
   date: "2025-04"
-  source: "Purdue"
   description: "A dataset of a legged robot interacting with cows."
 
 - id: mobility-review
@@ -119,6 +117,7 @@
   title: "Shared Roads"
   url: https://sharedroads.org/
   category: vehicles
+  date: "2026-05"
   description: "A campaign to extend self-driving safety standards to animals, with a table of documented collisions."
   project: true
   partner: "Sentient Futures"
@@ -160,6 +159,7 @@
   url: https://doi.org/10.6084/m9.figshare.25714233
   category: vehicles
   date: "2025-04"
+  source: "Grilo et al."
   description: "An open dataset of 208,570 roadkill records from 54 countries, 1971 to 2024. It covers road traffic in general, not self-driving vehicles."
 
 - id: machinery
@@ -255,7 +255,6 @@
   title: "Centre for Animal-Aligned AI"
   url: https://www.animalalignedai.org/
   category: organizations
-  source: "Canada"
   description: "Works on Canadian AI policy and animals."
 
 - id: lse
@@ -269,7 +268,6 @@
   title: "AI–Animal Observatory"
   url: https://aiao.org/
   category: organizations
-  source: "Early stage"
   description: "Plans to track AI’s effects on animals."
 
 - id: howl
@@ -300,6 +298,7 @@
   title: "Questions and answers about robotic mower safety"
   url: https://www.husqvarna.com/uk/learn-and-discover/press-room/qa-about-robotic-mower-safety/
   category: industry
+  date: "2026-09"
   source: "Husqvarna"
   description: "The manufacturer’s account of features it says protect hedgehogs, including night parking and camera-based avoidance."
 
@@ -337,7 +336,6 @@
   url: https://convergentrobotics.org/eval-atlas.html
   category: benchmarks
   date: "2026-12"
-  source: "Convergent Robotics"
   description: "A map of 141 published safety evaluations for robots and embodied AI. At least two include pets among the possible victims."
 
 - id: safel
@@ -399,6 +397,7 @@
   title: "Reported AI harms to animals"
   url: https://incidentdatabase.ai/entities/animal-life/
   category: vehicles
+  date: "2026-03"
   source: "AI Incident Database"
   description: "The database’s page for incidents reported to have harmed animals. As of December 2026 it lists two vehicle collisions and a veterinary diagnosis."
 
@@ -483,7 +482,6 @@
   url: https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1684845/full
   category: benchmarks
   date: "2025-10"
-  source: "Wang et al."
   description: "Tests whether driving models understand road scenes with animals."
 
 - id: cat-royale-dataset
@@ -491,7 +489,6 @@
   url: https://arxiv.org/abs/2611.15601
   category: benchmarks
   date: "2026-11"
-  source: "University of Nottingham"
   description: "Labelled footage of three cats living with a robot arm."
 
 - id: hedgehog-mowers-2021
@@ -562,6 +559,7 @@
   title: "Hedgehogs and robot mowers"
   url: https://eu.worx.com/en/magazine/hedgehogs-and-robot-mowers/
   category: industry
+  date: "2026-06"
   source: "Worx"
   description: "A mower maker on why hedgehogs are at risk and how its mowers avoid them."
 
@@ -577,5 +575,4 @@
   url: https://arxiv.org/abs/2604.13076
   category: language-models
   date: "2026-03"
-  source: "CaML"
   description: "Tests moral reasoning about animals, and whether training for compassion lasts."

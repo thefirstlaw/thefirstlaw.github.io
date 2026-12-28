@@ -12,6 +12,7 @@ export const collections = {
 			title: z.string(),
 			url: z.url({ protocol: /^https?$/ }),
 			category: z.enum(ids),
+			/** When it was published, or last updated if the page gives no publication date. */
 			date: z
 				.string()
 				.regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/)

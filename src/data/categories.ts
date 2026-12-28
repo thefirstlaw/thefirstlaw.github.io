@@ -27,7 +27,7 @@ export const categories = [
 	},
 	{
 		id: 'industry',
-		title: 'Industry',
+		title: 'Industry policies and products',
 		description: 'What companies and developers are building and publishing.',
 	},
 	{

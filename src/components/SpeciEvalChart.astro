@@ -8,7 +8,7 @@ const x = (score: number) => zero + (score - baseline) * 45;
 const rows = [
 	...countries,
 	...models.map((row) => ({ ...row, group: 'model' })),
-].map((row, i) => ({ ...row, y: 8 + i * 12.5 }));
+].map((row, i) => ({ ...row, y: 20.5 + i * 12.5 }));
 /** Marker shapes from SpeciEval's own chart. */
 const markers: Record<string, string> = {
 	west: 'M-3-3H3V3H-3Z',
@@ -21,7 +21,10 @@ const label = `Chart of speciesism scores compared with the USA. ${lower.length}
 ---
 
 <svg viewBox="-6 -4.5 268 150.75" role="img" aria-label={label}>
-	<path class="line axis" d={`M${zero} 0V${bottom}`}></path>
+	<text class="measure" x="98" y="11.5" text-anchor="end">Speciesism</text>
+	<text x="104" y="11.5">← Less</text>
+	<text x="254" y="11.5" text-anchor="end">More →</text>
+	<path class="line axis" d={`M${zero} 14V${bottom}`}></path>
 	{
 		rows.map(({ name, score, group, y }) => (
 			<g class={group}>
@@ -34,9 +37,6 @@ const label = `Chart of speciesism scores compared with the USA. ${lower.length}
 			</g>
 		))
 	}
-	<text class="measure" x="98" y={bottom + 11} text-anchor="end">Speciesism</text>
-	<text x="104" y={bottom + 11}>← Less</text>
-	<text x="254" y={bottom + 11} text-anchor="end">More →</text>
 </svg>
 
 <style>

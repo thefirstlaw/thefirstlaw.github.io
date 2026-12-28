@@ -17,7 +17,7 @@ npm run preview  # serve the built site
 
 ## Links
 
-The [Links workflow](.github/workflows/links.yml) checks every link on the built page for each pull request and once a week. Some sites refuse automated visitors, so it accepts timeouts and 403, 429 and 503 responses; open those links by hand.
+The [Links workflow](.github/workflows/links.yml) checks the external links on the built page and in this README for each pull request and once a week. Some sites refuse automated visitors, so it accepts timeouts and 403, 429 and 503 responses; open those links by hand.
 
 ## Image credits
 

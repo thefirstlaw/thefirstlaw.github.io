@@ -186,14 +186,6 @@
   source: "EU"
   description: "The main EU law on AI. Its 2024 text does not mention animals."
 
-- id: gpai-code
-  title: "General-Purpose AI Code of Practice"
-  url: https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai
-  category: law
-  date: "2025-07"
-  source: "EU, voluntary"
-  description: "Lists “non-human welfare” among example risks from advanced models."
-
 - id: virtual-fencing
   title: "Virtual fencing rules"
   url: https://content.legislation.vic.gov.au/sites/default/files/2025-12/19-133sra004-authorised.PDF
@@ -209,22 +201,6 @@
   date: "2026-06"
   source: "Dortmund, Germany, in German"
   description: "One of several German city orders protecting hedgehogs and other small animals."
-
-- id: tfeu-13
-  title: "TFEU Article 13"
-  url: http://publications.europa.eu/resource/celex/12016E013
-  category: law
-  date: "2009"
-  source: "EU"
-  description: "Requires full regard for animal welfare in listed policy areas. In force since 2009. It does not mention AI."
-
-- id: sentience-act
-  title: "Animal Welfare (Sentience) Act"
-  url: https://www.legislation.gov.uk/ukpga/2022/22
-  category: law
-  date: "2022-04"
-  source: "UK"
-  description: "Lets a committee report on whether policy has considered animal welfare. It does not mention AI."
 
 - id: aigah
   title: "AI Governance for Animals Hub"
@@ -530,14 +506,6 @@
   date: "1998-07"
   source: "EU"
   description: "Automated equipment essential to the welfare of farmed animals must be inspected daily."
-
-- id: unesco-ai-ethics
-  title: "Recommendation on the Ethics of Artificial Intelligence"
-  url: https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence
-  category: law
-  date: "2021-11"
-  source: "UNESCO"
-  description: "Names animal welfare among the areas AI raises ethical questions for."
 
 - id: boston-dynamics-ethics
   title: "An ethical approach to mobile robots"

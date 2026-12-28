@@ -22,7 +22,7 @@ const groups = categories.map((category) => ({
 							.join(', ');
 						return (
 							<li>
-								<a href={data.url}>{data.title}</a>{' '}
+								<a href={data.url} title={data.description}>{data.title}</a>{' '}
 								{meta && <span class="meta">{meta}</span>}
 							</li>
 						);

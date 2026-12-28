@@ -1,0 +1,32 @@
+name: Links
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Sites that refuse automated visitors answer 403, 429 or 503, or not at all.
+      # This site's own address is skipped because a pull request can add files that are not live yet.
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose --no-progress --max-retries 3 --timeout 30
+            --accept 200..=299,403,429,503 --accept-timeouts
+            --exclude '^https://thefirstlaw\.org'
+            --root-dir ${{ github.workspace }}/dist
+            dist/index.html README.md

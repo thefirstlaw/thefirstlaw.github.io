@@ -20,13 +20,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # Sites that refuse automated visitors answer 403, 429 or 503. This site's own
-      # address is skipped because a pull request can add files that are not live yet.
+      # Sites that refuse automated visitors answer 403, 429 or 503, or not at all.
+      # This site's own address is skipped because a pull request can add files that are not live yet.
       - uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --verbose --no-progress --max-retries 3 --timeout 30
-            --accept 200..=299,403,429,503
+            --accept 200..=299,403,429,503 --accept-timeouts
             --exclude '^https://thefirstlaw\.org'
             --root-dir ${{ github.workspace }}/dist
             dist/index.html README.md

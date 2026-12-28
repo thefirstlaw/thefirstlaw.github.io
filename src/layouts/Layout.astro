@@ -86,6 +86,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 	}
 
 	header {
+		/* Keeps focus outlines above the pinned quote's background. */
+		position: relative;
+		z-index: 2;
 		align-items: baseline;
 		justify-content: space-between;
 	}

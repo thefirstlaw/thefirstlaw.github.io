@@ -24,20 +24,21 @@ const { items } = Astro.props;
 						{meta && <span class="meta">{meta}</span>}
 						<p>{data.description}</p>
 					</div>
-					{id === 'specieval' && (
+					{(id === 'specieval' || data.image) && (
 						<figure>
-							<SpeciEvalChart />
-						</figure>
-					)}
-					{data.image && (
-						<figure>
-							<Image
-								src={data.image.src}
-								alt={data.image.alt}
-								title={data.image.credit && `Photo: ${data.image.credit.author}, ${data.image.credit.license}, cropped`}
-								widths={[288, 576, 1120]}
-								sizes="(min-width: 40rem) 16rem, 100vw"
-							/>
+							{/* Skipped by the Tab key, since the title is the same link. */}
+							<a href={data.url} tabindex="-1">
+								{id === 'specieval' && <SpeciEvalChart />}
+								{data.image && (
+									<Image
+										src={data.image.src}
+										alt={data.image.alt}
+										title={data.image.credit && `Photo: ${data.image.credit.author}, ${data.image.credit.license}, cropped`}
+										widths={[288, 576, 1120]}
+										sizes="(min-width: 40rem) 16rem, 100vw"
+									/>
+								)}
+							</a>
 						</figure>
 					)}
 				</li>
@@ -86,6 +87,10 @@ const { items } = Astro.props;
 
 	figure {
 		margin: 0.75rem 0 0;
+	}
+
+	figure a {
+		display: block;
 	}
 
 	img {

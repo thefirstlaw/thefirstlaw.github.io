@@ -1,6 +1,6 @@
 - id: dojorat
   title: "DojoRat"
-  url: https://github.com/danwahl/DojoRat
+  url: https://danwahl.net/DojoRat/
   category: benchmarks
   date: "2026-12"
   description: "Adds a simulated rat to robot manipulation tasks and scores both task success and injury to the rat."

@@ -325,7 +325,7 @@
 
 - id: specieval
   title: "SpeciEval"
-  url: https://github.com/danwahl/specieval
+  url: https://danwahl.net/specieval/
   category: language-models
   date: "2025-05"
   description: "Measures language model attitudes toward animals using psychological scales."
